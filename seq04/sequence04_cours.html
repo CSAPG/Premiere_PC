@@ -160,12 +160,13 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 .dnd-bank{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .dnd-num{background:var(--orange-clair);border:2px solid var(--orange);border-radius:7px;padding:6px 14px;font-family:'DM Mono',monospace;font-weight:700;font-size:.9rem;cursor:grab;user-select:none;color:var(--texte)}
 .dnd-num:active{cursor:grabbing}
+.dnd-num{touch-action:none}
 .dnd-num.dragging{opacity:.4}
 
 /* Réordonner la méthode */
 .reorder-list{list-style:none;padding:0;margin:14px 0}
 .reorder-item{background:var(--vert-exo,#F0FAF6);border:2px solid var(--gris-bord);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:.85rem;cursor:grab;user-select:none;display:flex;align-items:center;gap:10px}
-.reorder-item .handle{color:var(--texte-leger);font-size:1rem}
+.reorder-item .handle{color:var(--texte-leger);font-size:1.1rem;touch-action:none;padding:8px 10px;margin:-8px 0 -8px -10px}
 .reorder-item.dragging{opacity:.4}
 .reorder-item.correct{border-color:var(--vert);background:var(--vert-clair)}
 .reorder-item.incorrect{border-color:var(--rouge);background:var(--rouge-clair)}
@@ -390,7 +391,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 
     <div class="activite-card">
       <h5 class="halfeq-title">🧲 Activité — Classer les oxydants et les réducteurs</h5>
-      <p style="font-size:.86rem;margin-bottom:12px;">Glissez chaque espèce chimique dans la bonne catégorie :</p>
+      <p style="font-size:.86rem;margin-bottom:12px;">Glisse chaque espèce chimique dans la bonne catégorie :</p>
       <div id="drag-pool-oxyred" class="drag-pool"></div>
       <div class="drag-zones">
         <div>
@@ -413,15 +414,15 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
       <p style="font-size:.88rem;line-height:1.65;">Lorsqu'un réducteur <strong>cède</strong> des électrons, il se transforme en oxydant : on dit qu'il subit une <strong>oxydation</strong>.<br>
       Lorsqu'un oxydant <strong>capte</strong> des électrons, il se transforme en réducteur : on dit qu'il subit une <strong>réduction</strong>.</p>
       <div class="formula">
-        Ox + n e⁻ ⇌ Red
+        Ox + n e⁻ = Red
         <div class="legend">n est un entier naturel non nul ; e⁻ désigne un électron.</div>
       </div>
     </div>
 
     <p style="font-size:.88rem;line-height:1.65;margin-bottom:10px;">Observons cette transformation directement dans le bécher : un copeau de cuivre plongé dans une solution contenant des ions argent Ag⁺(aq). Fais glisser le curseur pour voir, espèce par espèce, comment se forme le dépôt d'argent (l'« arbre de Diane ») et comment les ions Cu²⁺(aq) diffusent dans la solution.</p>
 
-    <svg viewBox="0 0 400 300" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto 6px;" id="raAtomicSvg">
-      <rect width="400" height="300" fill="#F5F7FA"/>
+    <svg viewBox="0 0 400 314" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto 6px;" id="raAtomicSvg">
+      <rect width="400" height="314" fill="#F5F7FA"/>
       <text x="200" y="18" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="11" fill="#2D5F8A">Bécher : copeau de Cu(s) dans une solution de Ag⁺(aq)</text>
 
       <!-- Bécher -->
@@ -456,36 +457,25 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 
     <p style="text-align:center;font-size:.85rem;color:var(--texte);font-weight:700;margin:4px 0 16px;background:var(--orange-clair);border-radius:10px;padding:8px 14px;">🔍 Zoomons maintenant sur un seul échange d'électrons entre les deux couples pour identifier clairement chaque demi-équation.</p>
 
-    <svg viewBox="0 0 400 150" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto 10px;" id="redoxAnimSvg">
-      <rect width="400" height="150" rx="12" fill="#F5F7FA" stroke="#DDE3EC"/>
-      <text x="90" y="24" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="11" fill="#2D5F8A">Couple Cu²⁺(aq)/Cu(s)</text>
-      <circle cx="90" cy="80" r="36" fill="#2D5F8A" id="raCuCircle"/>
-      <g id="raCuBefore">
-        <text x="90" y="76" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Cu(s)</text>
-        <text x="90" y="92" text-anchor="middle" font-family="Nunito" font-size="9" fill="#fff">réducteur</text>
-      </g>
-      <g id="raCuAfter">
-        <text x="90" y="76" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="12" fill="#fff">Cu²⁺(aq)</text>
-        <text x="90" y="92" text-anchor="middle" font-family="Nunito" font-size="9" fill="#fff">a cédé 2 e⁻</text>
-      </g>
-
-      <text x="310" y="24" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="11" fill="#7B4FA6">Couple Ag⁺(aq)/Ag(s)</text>
-      <circle cx="310" cy="80" r="36" fill="#7B4FA6" id="raAgCircle"/>
-      <g id="raAgBefore">
-        <text x="310" y="76" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag⁺(aq)</text>
-        <text x="310" y="92" text-anchor="middle" font-family="Nunito" font-size="9" fill="#fff">oxydant</text>
-      </g>
-      <g id="raAgAfter">
-        <text x="310" y="76" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag(s)</text>
-        <text x="310" y="92" text-anchor="middle" font-family="Nunito" font-size="9" fill="#fff">a capté 2 e⁻</text>
-      </g>
-
-      <path d="M 130 73 Q 200 43 270 73" fill="none" stroke="#5A6B7A" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arrowGrey)"/>
-      <text x="200" y="122" text-anchor="middle" font-family="Nunito" font-weight="700" font-size="10" fill="#5A6B7A" id="raPhaseLabel">2 e⁻ échangés : Cu cède, Ag⁺ capte</text>
-      <circle cx="130" cy="73" r="7" fill="#E8783A" id="raElectron"/>
+    <svg viewBox="0 0 400 216" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto 10px;" id="redoxAnimSvg">
+      <rect width="400" height="216" rx="12" fill="#F5F7FA" stroke="#DDE3EC"/>
       <defs>
         <marker id="arrowGrey" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5A6B7A"/></marker>
       </defs>
+      <text x="90" y="24" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="11" fill="#2D5F8A">Couple Cu²⁺(aq)/Cu(s)</text>
+      <text x="310" y="24" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="11" fill="#7B4FA6">Couple Ag⁺(aq)/Ag(s)</text>
+      <path d="M 130 103 Q 200 55 270 69" fill="none" stroke="#5A6B7A" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arrowGrey)"/>
+      <path d="M 130 117 Q 200 165 270 151" fill="none" stroke="#5A6B7A" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arrowGrey)"/>
+      <circle cx="90" cy="110" r="36" fill="#2D5F8A" id="raCuCircle"/>
+      <g id="raCuBefore"><text x="90" y="106" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Cu(s)</text><text x="90" y="122" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">réducteur</text></g>
+      <g id="raCuAfter"><text x="90" y="106" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="12" fill="#fff">Cu²⁺(aq)</text><text x="90" y="122" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">a cédé 2 e⁻</text></g>
+      <circle cx="310" cy="69" r="34" fill="#7B4FA6" id="raAgCircle"/>
+      <circle cx="310" cy="151" r="34" fill="#7B4FA6" id="raAgCircle2"/>
+      <g id="raAgBefore"><text x="310" y="66" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag⁺(aq)</text><text x="310" y="81" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">oxydant</text><text x="310" y="148" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag⁺(aq)</text><text x="310" y="163" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">oxydant</text></g>
+      <g id="raAgAfter"><text x="310" y="66" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag(s)</text><text x="310" y="81" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">a capté 1 e⁻</text><text x="310" y="148" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#fff">Ag(s)</text><text x="310" y="163" text-anchor="middle" font-family="Nunito" font-weight="400" font-size="9" fill="#fff">a capté 1 e⁻</text></g>
+      <text x="200" y="205" text-anchor="middle" font-family="Nunito" font-weight="700" font-size="10" fill="#5A6B7A" id="raPhaseLabel"></text>
+      <circle cx="130" cy="103" r="7" fill="#E8783A" id="raElectron"/>
+      <circle cx="130" cy="117" r="7" fill="#E8783A" id="raElectron2"/>
     </svg>
 
     <div class="redox-slider-wrap">
@@ -493,7 +483,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
       <input type="range" min="0" max="100" value="0" id="raSlider" class="redox-slider" oninput="raUpdate(this.value)">
       <span class="redox-slider-label">Ag⁺(aq) ⚛️</span>
     </div>
-    <p style="text-align:center;font-size:.78rem;color:var(--texte-leger);margin-bottom:16px;">🖱️ Fais glisser le curseur pour faire voyager l'électron et observer ce que deviennent Cu et Ag⁺.</p>
+    <p style="text-align:center;font-size:.78rem;color:var(--texte-leger);margin-bottom:16px;">🖱️ Fais glisser le curseur pour faire voyager les 2 électrons et observer ce que deviennent Cu et les 2 ions Ag⁺.</p>
 
 
     <div class="grid-2" style="margin-bottom:8px;">
@@ -503,7 +493,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
       </div>
       <div class="formula" style="border-color:#DCC8EE;background:#F3EDF9;color:#7B4FA6;">
         2 Ag⁺(aq) + 2 e⁻ = 2 Ag(s)
-        <div class="legend" style="text-align:center;">réduction — l'oxydant Ag⁺ capte 2 e⁻</div>
+        <div class="legend" style="text-align:center;">réduction — chaque ion Ag⁺ (oxydant) capte 1 e⁻</div>
       </div>
     </div>
     <div class="formula">
@@ -548,8 +538,8 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
       <div class="qtext">Décrire le résidu et le filtrat. Formuler une hypothèse sur les espèces chimiques qu'ils contiennent, puis la confirmer à l'aide des tests caractéristiques (tableau ci-dessous). En déduire la nature des réactifs et des produits.</div>
       <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">👁 Afficher la correction</button>
       <div class="reveal-body">
-        Le <strong>résidu</strong> (solide) contient un dépôt rougeâtre en plus du fer restant : un test à l'hydroxyde de sodium sur le filtrat ne donne plus de précipité bleu, et le résidu correspond aux caractéristiques du cuivre métallique.<br><br>
-        Le <strong>filtrat</strong> (liquide), devenu vert pâle, donne un précipité vert avec l'hydroxyde de sodium : il contient donc des ions Fe²⁺(aq).<br><br>
+        Le <strong>résidu</strong> (solide) contient un dépôt rougeâtre en plus du fer restant : ce dépôt est du cuivre métallique Cu(s).<br><br>
+        Le <strong>filtrat</strong> (liquide), devenu vert pâle, donne un précipité vert avec l'hydroxyde de sodium, et non un précipité bleu : il contient donc des ions Fe²⁺(aq).<br><br>
         Réactifs : Fe(s) et Cu²⁺(aq). Produits : Cu(s) et Fe²⁺(aq).
       </div>
     </div>
@@ -635,7 +625,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 
     <video controls preload="metadata" poster="data:image/jpeg;base64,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+ooAbRQBk4oIwcUAFFFFABRRRRcAooop3AKCMiiihMCKWFZEKknBrD1DSmjBkhJK4yRiuhppUHIPQ8VSbuBwzQ7Tg5H1FQOuM8966zUNJEqFoxnPUelc/NaSxggjABxzWqYGeRg0lWHiIJORwKiIzTAYRkYphGDin0EZFP1AjoIyMU7afam07oBgGHxT8mijFJvsO40SOOhpRI5YfMaZRSEWo5mC4LDr3NSCYnOGBqjRQBoCZsYYAD1pDIpPLCqIJUg9aUyEnOKALySLz8woJQn74qiJCO1PSQs2MYoAuhQRkHI9aTyR6mq4OKGfp1oAsNHheppgXBzmoDIAM80hkBQnnpSbAs5papLKMHg1I0qgDg0kBYMhAIwMUwyEHoKqs2XzzjNG8e9ID02iiisQDJHQ0mKWigAooooAKKKKACiiigAooop3ACAetFFFFwCiiincAooopXACAaTaPSloobuA0g56UAccinUUXATaPSkIOelOoouAzB9KUD1FOopAJtHpRtHpS0UAFFFFABRmgDJA9af5Y9TQAzNGDjOOKf5Y9TS44xQBGASOBQAT0GakAAGKQKB0oAQr8vA5pQvHI5p1FADVzzuzTqKKACiiigBAADkDmkIBBOOadRQBEQR14o2n0p5UHrTqAItpAzijNSEZBHrSeWPU0AMzRT/LHqaQoAM5NADaKKKACiiigAyR361UubCOaNgACSc8irdFWmByl5p8tsxVlBBHBHPWs94GBH7vFdxJGkqbXUEfrWZfaUsqhoVIIGMVakwOSaNhn5T1pmCO1ac9m0a5cHriqjRKCeTV3uBXIxTSOOBUrKMjrTCMCgCLpRTyoJzTSMGgBu0elNIOTgcU+igCMgjrQAT0p5UE5oAAoAZg+lGD6VJRQBGAT0FAJByDg08ADpSMoAJpNXAPMb+8aQux6tShQRmkUA5zTAQknqaCTginFQBmgKCM0mgIwMCnEkjk07YPU0bB6miwDcHGccUAE9BUmONtAGBUiuelUtLtPpSEEDJFYjCikooAWikpaACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoo2k9qCCDg9aACil2n0o2n0oASiggg4NABPSgApQpIzmjafSnKCAAaAEMZPcU+iigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAIm6mihupopoAooooYBRRRSAilt45kKsvXqazLrRg5do16jjitijNWpAcbNZzRuVK9KqmDcMBua7lo1Y5Kg/UVnzaNEy/JjOc88VakByEkRBOWBxTNvvXQXOjzR7yIQVHRqzZLVkIBixn0FVcCgRimlSTnNWzC3dfzppiAB4ANMCrtPrRtPrUxTHbNMwaAIyMHFJUpT2FGz/ZoAioqXZ/s0bP9mgCKipCAO3NIB6ilcBlKBk4qTZ/s0bfakAzafWjafWn4NPWNielNgQ7T60ojJ7irAgJwcDH1qQWzEcKD9KkDv2JA4ppYkYx+lSUViBGFBGTmm1NTWGQOcYoAjpc0EYJFJQAtGaM0lABmlpKUUAFHNAGTjOKeBhduaAGc0c09RgHnOaVhkYzQBHRTtnvTgMDrQBHz6Uc+lS0UARUrAADFOZcnOaTZ7j8qAEDHGKcBu5PWmqMPipKACiiigBpUE5OaUAL0paKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACinr0pH6CgCNgACaZUhGRioyMHFABRRRQAUUUUAFFFFABRRRTuAhAYYOSKje2hkILIDipaKLsDMn0aGRQEY5zk54qlNobKGIUEDpgZJroKKq4HJyaPNn5Y2Ax2U1VNg0eCVLZ9BXakZ60xreA/8sh+dNSEcUbYYwUI96YbbHRWNdm1jbsT8gGajbSrRjkpz60+ZDON8rH3gR6UCLJxg4rrzo9uepJ+oFR/2Lbgk7j+Qo5kByjQ85wcU0Qg9M1139j2/qfyFOGlWw7Z/ClzIWpyYhBwACTT1tN2BhgTXVrplupyF/SpFsrdSD5YOKOZBqcoNPbB+Vm+lWotJkLcxSLx1NdKIYh0QCnbfc0nIZiRaLwpY/UGrcOnwwqVKA5OavEYNKFz3qbtgW6KKKQBRRTVLEnNAAwyDgc0zYfSpaKAIth9KNh9KlooAi2sB0pKm6im7B7/nQAigg5NPoooAKKKKACiiigAooooAKKKKAEwM5xS0UUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAAkdDQST1NFFAATgZNRsQTkU5vummUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACZGcUtM/ip1ABTT1NOppoAKKMUYoAKKMUYoAKKMUYoAQg5oAxS4ooAsUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFISF60AI/3TTBT2OUzTBQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUhBPSgBTSUo6UUAJRRRQAUUUUAFFApMHOe1AC0UtIRkcUAFIRmgggUA4HNAmT0UUUDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACjIPeimgYOc0AOpCQOpApaaVyetADqKaxwOlJv9qABmIOBTSxPWnY3jPSmUASDBUDNNIAOBSA4OaCcnNABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAGKMUUUAGKMUZooAKKKKBBRRRQIOtJtFLRQUS0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUU07s8ZxQA6iikyCcZ5oAQsAcd6dSEAnOOaCQOpxQAgYE4FOpighs44p/SgAopNw9RSMwx8p5oANwzjvTqZkYznmk3H1oAbRRRQAvNJilooATFLRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQK4YooooAKKKKAQUUUUCDNGaSigomooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACimkEninUAFFFFABRRRQAUUUUAFFFFABTCNuWHJpSQOtDnKZoAQSEkDAoftSBgFxjmm0AO8w46CnA7l54zTSwIxigMAuKAEYYI5zSUUUAFFFKKAEopaKAEpaKKACiiigAooooAKKKKACiiigAooooFYKKKKBhRRRQAUUUUCuFFFFAgooooAKKKKBhRRRQIKKKKACkNLRQBLRRRQUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFBOBk0UhGRigBNw9adURGDgVLQAUHoaaGJbFIzEHHtQA0knqc0EkjBPFJRQAtIaUUGgBKKKKAClxRiigBw2Y5xmkO3Py0mKKACiiigAooooAKKKKACiiigAooooJCiiigAooooAKKKKACiiigYUUUUCCiiigAooooAKKKKACiiigAooooAKKKKTGS0UUUIGFFFFMYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFNLAHpTqQgHqM0ALTW+6aUkDrSFgQQDQA0MFGMU2ilXbk7qAAHac0E7jmg9TjpSYoAKMUYpaACiiigBMUuKKKACiiigAooooAKKKKACiiigAooooEFFFFAwooooEwooooEFFFFABRRRQAUUUUAFFFFABRRRmgAoozRmgAooooAQHJxS0nFLmgAoozRmgAoooqQJaKKKCgooopgFFITgZqMnJoSAlopoXGadTFYKKKKBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUZHqKQjII9ajIwaAHydBUdFFABSilDYGMU2gBaKQUtABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAmwooooC4UUUUBcKKKKBBRRRQAUUUUAFFFFKwBRRRTAKKKSgBaKBRQAUlN/ip1A0FFFFAxe1NBJ60tFAgooooGFFFFACZOcU6koJxSsJomooopDCiiimA1vummjqKKKEBJRRRTAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqOTqKKKAG0UUUAFFFFAAKWiigAooooAKKKKACiiigAooooAKKKKACiiigTCiiigQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFA0KKKKKBMZ/FTqKKBoKKKKBhRRRQAUUUUAFFFFABSHqKKKAZ//Z" style="width:100%;max-width:420px;display:block;margin:0 auto 16px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
       <source src="bouteille-bleue.mp4" type="video/mp4">
-      Votre navigateur ne prend pas en charge la lecture vidéo.
+      Ton navigateur ne prend pas en charge la lecture vidéo.
     </video>
 
 
@@ -748,21 +738,21 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 
   <div class="sub-tab-content" id="methode-sub-1">
 
-    <div class="intro-box">Entraînez-vous à associer chaque couple oxydant/réducteur à sa demi-équation électronique, puis à remettre dans l'ordre les étapes de la méthode.</div>
+    <div class="intro-box">Entraîne-toi à associer chaque couple oxydant/réducteur à sa demi-équation électronique, puis à remettre dans l'ordre les étapes de la méthode.</div>
 
     <div class="section-title"><span class="icon">🧩</span>Jeu 1 — Construire la demi-équation en appliquant la méthode</div>
-    <p style="font-size:.85rem;color:var(--texte-leger);margin-bottom:10px;">Pour chaque couple, glissez les coefficients manquants dans la demi-équation en appliquant les étapes de la fiche méthode (conservation des éléments, puis de la charge). Les couples sont classés du plus simple au plus complexe.</p>
+    <p style="font-size:.85rem;color:var(--texte-leger);margin-bottom:10px;">Pour chaque couple, glisse les coefficients manquants dans la demi-équation en appliquant les étapes de la fiche méthode (conservation des éléments, puis de la charge). Les couples sont classés du plus simple au plus complexe.</p>
 
     <div class="halfeq-block">
       <h5 class="halfeq-title"><span class="diff-badge d1">Niveau 1</span> Couple Cl₂(g)/Cl⁻(aq)</h5>
       <div class="halfeq-row">
-        Cl₂(g) + <span class="dnd-blank" data-couple="cl2" data-slot="a" data-answer="2"></span> e⁻ ⇌ <span class="dnd-blank" data-couple="cl2" data-slot="b" data-answer="2"></span> Cl⁻(aq)
+        Cl₂(g) + <span class="dnd-blank" data-couple="cl2" data-slot="a" data-answer="2"></span> e⁻ = <span class="dnd-blank" data-couple="cl2" data-slot="b" data-answer="2"></span> Cl⁻(aq)
       </div>
       <div class="dnd-bank" data-couple="cl2">
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="1">1</div>
-        <div class="dnd-num" draggable="true" data-value="3">3</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="1">1</div>
+        <div class="dnd-num" data-value="3">3</div>
       </div>
       <button class="dnd-btn" onclick="checkHalfEq('cl2')">✓ Vérifier</button>
       <button class="dnd-btn reset" onclick="resetHalfEq('cl2')">↺ Réinitialiser</button>
@@ -772,14 +762,14 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
     <div class="halfeq-block">
       <h5 class="halfeq-title"><span class="diff-badge d2">Niveau 2</span> Couple H₂O₂(aq)/H₂O(l) — milieu acide</h5>
       <div class="halfeq-row">
-        H₂O₂(aq) + <span class="dnd-blank" data-couple="h2o2" data-slot="a" data-answer="2"></span> H⁺(aq) + <span class="dnd-blank" data-couple="h2o2" data-slot="b" data-answer="2"></span> e⁻ ⇌ <span class="dnd-blank" data-couple="h2o2" data-slot="c" data-answer="2"></span> H₂O(l)
+        H₂O₂(aq) + <span class="dnd-blank" data-couple="h2o2" data-slot="a" data-answer="2"></span> H⁺(aq) + <span class="dnd-blank" data-couple="h2o2" data-slot="b" data-answer="2"></span> e⁻ = <span class="dnd-blank" data-couple="h2o2" data-slot="c" data-answer="2"></span> H₂O(l)
       </div>
       <div class="dnd-bank" data-couple="h2o2">
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="1">1</div>
-        <div class="dnd-num" draggable="true" data-value="4">4</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="1">1</div>
+        <div class="dnd-num" data-value="4">4</div>
       </div>
       <button class="dnd-btn" onclick="checkHalfEq('h2o2')">✓ Vérifier</button>
       <button class="dnd-btn reset" onclick="resetHalfEq('h2o2')">↺ Réinitialiser</button>
@@ -789,14 +779,14 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
     <div class="halfeq-block">
       <h5 class="halfeq-title"><span class="diff-badge d3">Niveau 3</span> Couple NO₃⁻(aq)/NO(g) — milieu acide</h5>
       <div class="halfeq-row">
-        NO₃⁻(aq) + <span class="dnd-blank" data-couple="no3" data-slot="a" data-answer="4"></span> H⁺(aq) + <span class="dnd-blank" data-couple="no3" data-slot="b" data-answer="3"></span> e⁻ ⇌ NO(g) + <span class="dnd-blank" data-couple="no3" data-slot="c" data-answer="2"></span> H₂O(l)
+        NO₃⁻(aq) + <span class="dnd-blank" data-couple="no3" data-slot="a" data-answer="4"></span> H⁺(aq) + <span class="dnd-blank" data-couple="no3" data-slot="b" data-answer="3"></span> e⁻ = NO(g) + <span class="dnd-blank" data-couple="no3" data-slot="c" data-answer="2"></span> H₂O(l)
       </div>
       <div class="dnd-bank" data-couple="no3">
-        <div class="dnd-num" draggable="true" data-value="4">4</div>
-        <div class="dnd-num" draggable="true" data-value="3">3</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="6">6</div>
-        <div class="dnd-num" draggable="true" data-value="1">1</div>
+        <div class="dnd-num" data-value="4">4</div>
+        <div class="dnd-num" data-value="3">3</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="6">6</div>
+        <div class="dnd-num" data-value="1">1</div>
       </div>
       <button class="dnd-btn" onclick="checkHalfEq('no3')">✓ Vérifier</button>
       <button class="dnd-btn reset" onclick="resetHalfEq('no3')">↺ Réinitialiser</button>
@@ -806,14 +796,14 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
     <div class="halfeq-block">
       <h5 class="halfeq-title"><span class="diff-badge d4">Niveau 4</span> MnO₄⁻(aq)/Mn²⁺(aq) — milieu acide</h5>
       <div class="halfeq-row">
-        MnO₄⁻(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="a" data-answer="8"></span> H⁺(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="b" data-answer="5"></span> e⁻ ⇌ Mn²⁺(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="c" data-answer="4"></span> H₂O(l)
+        MnO₄⁻(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="a" data-answer="8"></span> H⁺(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="b" data-answer="5"></span> e⁻ = Mn²⁺(aq) + <span class="dnd-blank" data-couple="mno4" data-slot="c" data-answer="4"></span> H₂O(l)
       </div>
       <div class="dnd-bank" data-couple="mno4">
-        <div class="dnd-num" draggable="true" data-value="8">8</div>
-        <div class="dnd-num" draggable="true" data-value="5">5</div>
-        <div class="dnd-num" draggable="true" data-value="4">4</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="7">7</div>
+        <div class="dnd-num" data-value="8">8</div>
+        <div class="dnd-num" data-value="5">5</div>
+        <div class="dnd-num" data-value="4">4</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="7">7</div>
       </div>
       <button class="dnd-btn" onclick="checkHalfEq('mno4')">✓ Vérifier</button>
       <button class="dnd-btn reset" onclick="resetHalfEq('mno4')">↺ Réinitialiser</button>
@@ -823,34 +813,34 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
     <div class="halfeq-block">
       <h5 class="halfeq-title"><span class="diff-badge d5">Niveau 5</span> Couple Cr₂O₇²⁻(aq)/Cr³⁺(aq) — milieu acide</h5>
       <div class="halfeq-row">
-        Cr₂O₇²⁻(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="a" data-answer="14"></span> H⁺(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="b" data-answer="6"></span> e⁻ ⇌ <span class="dnd-blank" data-couple="cr2o7" data-slot="c" data-answer="2"></span> Cr³⁺(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="d" data-answer="7"></span> H₂O(l)
+        Cr₂O₇²⁻(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="a" data-answer="14"></span> H⁺(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="b" data-answer="6"></span> e⁻ = <span class="dnd-blank" data-couple="cr2o7" data-slot="c" data-answer="2"></span> Cr³⁺(aq) + <span class="dnd-blank" data-couple="cr2o7" data-slot="d" data-answer="7"></span> H₂O(l)
       </div>
       <div class="dnd-bank" data-couple="cr2o7">
-        <div class="dnd-num" draggable="true" data-value="14">14</div>
-        <div class="dnd-num" draggable="true" data-value="6">6</div>
-        <div class="dnd-num" draggable="true" data-value="2">2</div>
-        <div class="dnd-num" draggable="true" data-value="7">7</div>
-        <div class="dnd-num" draggable="true" data-value="3">3</div>
+        <div class="dnd-num" data-value="14">14</div>
+        <div class="dnd-num" data-value="6">6</div>
+        <div class="dnd-num" data-value="2">2</div>
+        <div class="dnd-num" data-value="7">7</div>
+        <div class="dnd-num" data-value="3">3</div>
       </div>
       <button class="dnd-btn" onclick="checkHalfEq('cr2o7')">✓ Vérifier</button>
       <button class="dnd-btn reset" onclick="resetHalfEq('cr2o7')">↺ Réinitialiser</button>
       <div class="dnd-feedback" id="fb-cr2o7"></div>
     </div>
 
-    <div class="remarque-box"><strong>Astuce :</strong> les couples MnO₄⁻/Mn²⁺ et Cr₂O₇²⁻/Cr³⁺ construits ici vous serviront directement dans l'onglet <strong>« Exercices »</strong> pour établir les équations-bilans complètes, aux côtés de trois autres couples.</div>
+    <div class="remarque-box"><strong>Astuce :</strong> les couples MnO₄⁻/Mn²⁺ et Cr₂O₇²⁻/Cr³⁺ construits ici te serviront directement dans l'onglet <strong>« Exercices »</strong> pour établir les équations-bilans complètes, aux côtés de trois autres couples.</div>
 
     <div class="section-title"><span class="icon">🔢</span>Jeu 2 — Remettre les étapes de la méthode dans l'ordre</div>
-    <p style="font-size:.85rem;color:var(--texte-leger);margin-bottom:10px;">Glissez les étapes ci-dessous pour les remettre dans le bon ordre (de la demi-équation au bilan simplifié).</p>
+    <p style="font-size:.85rem;color:var(--texte-leger);margin-bottom:10px;">Glisse les étapes ci-dessous pour les remettre dans le bon ordre (de la demi-équation au bilan simplifié). Sur téléphone, utilise la poignée ☰.</p>
 
     <ul class="reorder-list" id="reorderList">
-      <li class="reorder-item" draggable="true" data-order="3">Conservation de l'élément O (ajout de H₂O).</li>
-      <li class="reorder-item" draggable="true" data-order="1">Placer l'oxydant et le réducteur de chaque côté.</li>
-      <li class="reorder-item" draggable="true" data-order="6">Équilibrer le nombre d'électrons transférés entre les deux demi-équations.</li>
-      <li class="reorder-item" draggable="true" data-order="4">Conservation de l'élément H (ajout de H⁺).</li>
-      <li class="reorder-item" draggable="true" data-order="2">Conservation des éléments autres que O et H.</li>
-      <li class="reorder-item" draggable="true" data-order="8">Simplifier le bilan (H₂O et H⁺ en excès).</li>
-      <li class="reorder-item" draggable="true" data-order="5">Conservation de la charge électrique (ajout d'électrons).</li>
-      <li class="reorder-item" draggable="true" data-order="7">Additionner les deux demi-équations : les électrons se simplifient.</li>
+      <li class="reorder-item" data-order="3">Conservation de l'élément O (ajout de H₂O).</li>
+      <li class="reorder-item" data-order="1">Placer l'oxydant et le réducteur de chaque côté.</li>
+      <li class="reorder-item" data-order="6">Équilibrer le nombre d'électrons transférés entre les deux demi-équations.</li>
+      <li class="reorder-item" data-order="4">Conservation de l'élément H (ajout de H⁺).</li>
+      <li class="reorder-item" data-order="2">Conservation des éléments autres que O et H.</li>
+      <li class="reorder-item" data-order="8">Simplifier le bilan (H₂O et H⁺ en excès).</li>
+      <li class="reorder-item" data-order="5">Conservation de la charge électrique (ajout d'électrons).</li>
+      <li class="reorder-item" data-order="7">Additionner les deux demi-équations : les électrons se simplifient.</li>
     </ul>
     <button class="dnd-btn" onclick="checkReorder()">✓ Vérifier l'ordre</button>
     <button class="dnd-btn reset" onclick="shuffleReorder()">🔀 Mélanger</button>
@@ -873,7 +863,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
 
   <div class="sub-tab-content active" id="exercices-sub-0">
 
-  <div class="intro-box">Cinq niveaux d'exercices, du plus simple au plus complexe. Pour chaque niveau, suivez les étapes de la fiche méthode : d'abord le nombre d'électrons échangés dans chaque demi-équation, puis l'équation-bilan complète.</div>
+  <div class="intro-box">Cinq niveaux d'exercices, du plus simple au plus complexe. Pour chaque niveau, suis les étapes de la fiche méthode : d'abord le nombre d'électrons échangés dans chaque demi-équation, puis l'équation-bilan complète.</div>
 
   <!-- NIVEAU 1 -->
   <div class="exo-box">
@@ -1037,7 +1027,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
   <div class="exo-box">
     <h5><span class="diff-badge d3">🧪 Application</span>La bouteille bleue — retour sur l'activité expérimentale</h5>
     <div class="exo-enonce">
-      Reprenez l'activité expérimentale étudiée dans l'onglet <strong>Cours</strong> : le bleu de méthylène (couple BM⁺(aq)/BMH(aq)) et le glucose (couple RCO₂H(aq)/RCHO(aq)). Complétez maintenant les équations en appliquant la méthode.
+      Reprends l'activité expérimentale étudiée dans l'onglet <strong>Cours</strong> : le bleu de méthylène (couple BM⁺(aq)/BMH(aq)) et le glucose (couple RCO₂H(aq)/RCHO(aq)). Complète maintenant les équations en appliquant la méthode.
     </div>
     <div class="activite-photo-row" style="margin-top:0;">
       <div class="activite-photo">
@@ -1406,29 +1396,26 @@ function raLerpColor(hexA, hexB, t){
 
 function raUpdate(val){
   var t = val / 100;
-  // Position de l'électron sur la courbe de Bézier quadratique P0=(130,73) P1=(200,43) P2=(270,73)
-  var p0x=130, p0y=73, p1x=200, p1y=43, p2x=270, p2y=73;
-  var x = (1-t)*(1-t)*p0x + 2*(1-t)*t*p1x + t*t*p2x;
-  var y = (1-t)*(1-t)*p0y + 2*(1-t)*t*p1y + t*t*p2y;
-  document.getElementById('raElectron').setAttribute('cx', x);
-  document.getElementById('raElectron').setAttribute('cy', y);
+  // Position des deux électrons sur leurs courbes de Bézier (un vers chaque ion Ag+)
+  [['raElectron',103,55,69],['raElectron2',117,165,151]].forEach(function(e){
+    var el = document.getElementById(e[0]);
+    el.setAttribute('cx', (1-t)*(1-t)*130 + 2*(1-t)*t*200 + t*t*270);
+    el.setAttribute('cy', (1-t)*(1-t)*e[1] + 2*(1-t)*t*e[2] + t*t*e[3]);
+  });
 
-  // Transition douce entre 40% et 60% du parcours
-  var before = t <= 0.4 ? 1 : (t >= 0.6 ? 0 : (0.6 - t) / 0.2);
-  var after = 1 - before;
-
-  document.getElementById('raCuBefore').style.opacity = before;
-  document.getElementById('raCuAfter').style.opacity = after;
-  document.getElementById('raAgBefore').style.opacity = before;
-  document.getElementById('raAgAfter').style.opacity = after;
-
-  document.getElementById('raCuCircle').setAttribute('fill', raLerpColor('#2D5F8A','#5B8FB9', after));
-  document.getElementById('raAgCircle').setAttribute('fill', raLerpColor('#7B4FA6','#8a93a8', after));
+  // Cu devient Cu2+ au départ des électrons, Ag+ devient Ag à leur arrivée (mêmes seuils que le texte)
+  var cuFait = t > 0.15, agFait = t >= 0.85;
+  document.getElementById('raCuBefore').style.opacity = cuFait ? 0 : 1;
+  document.getElementById('raCuAfter').style.opacity = cuFait ? 1 : 0;
+  document.getElementById('raAgBefore').style.opacity = agFait ? 0 : 1;
+  document.getElementById('raAgAfter').style.opacity = agFait ? 1 : 0;
+  document.getElementById('raCuCircle').setAttribute('fill', cuFait ? '#5B8FB9' : '#2D5F8A');
+  ['raAgCircle','raAgCircle2'].forEach(function(id){ document.getElementById(id).setAttribute('fill', agFait ? '#8a93a8' : '#7B4FA6'); });
 
   var phase = document.getElementById('raPhaseLabel');
-  if(t <= 0.15) phase.textContent = 'Avant l\'échange : Cu(s) et Ag⁺(aq) sont encore inchangés';
-  else if(t < 0.85) phase.textContent = '2 e⁻ en transit : Cu cède, Ag⁺ capte';
-  else phase.textContent = 'Après l\'échange : Cu²⁺(aq) et Ag(s) sont formés';
+  if(t <= 0.15) phase.textContent = 'Avant l\'échange : Cu(s) et les 2 ions Ag⁺(aq) sont encore inchangés';
+  else if(t < 0.85) phase.textContent = '2 e⁻ en transit : Cu cède 2 e⁻, chaque ion Ag⁺ en capte 1';
+  else phase.textContent = 'Après l\'échange : Cu²⁺(aq) et 2 Ag(s) sont formés';
 }
 
 /* ===== Animation atomique réaliste : bécher Cu(s) / Ag+(aq) ===== */
@@ -1521,7 +1508,7 @@ function raAtomicUpdate(val){
   document.getElementById('raCopperChip').setAttribute('transform', 'translate(142,175) scale('+scale+') translate(-142,-175)');
 
   var legend = document.getElementById('raAtomicLegend');
-  var totalE = totalDeposited * 2;
+  var totalE = totalDeposited; /* chaque ion Ag+ capte 1 électron */
   if(val <= 2){
     legend.textContent = '🖱️ Fais glisser le curseur : à chaque pas, un atome de cuivre cède 2 électrons à deux ions Ag⁺ voisins.';
   } else if(val >= 100){
@@ -1599,7 +1586,7 @@ function raAnodeUpdate(val){
   } else if(val >= 100){
     legend.textContent = '⚠️ L\'anode de zinc est entièrement consommée : le fer n\'est plus protégé.';
   } else {
-    legend.textContent = '⚡ Le zinc cède ses électrons au fer et se dissout en Zn²⁺(aq) — la coque reste protégée.';
+    legend.textContent = '⚡ Le zinc cède ses électrons, captés par le dioxygène dissous, et passe en solution sous forme de Zn²⁺(aq) : la coque reste protégée.';
   }
 }
 raAtomicUpdate(0);
@@ -1616,14 +1603,14 @@ function switchSubTab(group, idx){
 
 /* === Activité : classer les oxydants et les réducteurs (drag tactile) === */
 const OXYRED_BADGES = [
-  { id: 'cu2',  label: 'Cu²⁺(aq)',   color: '#C0392B', bg: '#FDEDEC', cat: 'ox'  },
-  { id: 'fe3',  label: 'Fe³⁺(aq)',   color: '#C0392B', bg: '#FDEDEC', cat: 'ox'  },
-  { id: 'ag1',  label: 'Ag⁺(aq)',    color: '#C0392B', bg: '#FDEDEC', cat: 'ox'  },
-  { id: 'mno4', label: 'MnO₄⁻(aq)',  color: '#C0392B', bg: '#FDEDEC', cat: 'ox'  },
-  { id: 'fe2',  label: 'Fe²⁺(aq)',   color: '#2D5F8A', bg: '#E8F1F8', cat: 'red' },
-  { id: 'zn',   label: 'Zn(s)',      color: '#2D5F8A', bg: '#E8F1F8', cat: 'red' },
-  { id: 'i',    label: 'I⁻(aq)',     color: '#2D5F8A', bg: '#E8F1F8', cat: 'red' },
-  { id: 'cu',   label: 'Cu(s)',      color: '#2D5F8A', bg: '#E8F1F8', cat: 'red' },
+  { id: 'cu2',  label: 'Cu²⁺(aq)',   color: '#5A6B7A', bg: '#F5F7FA', cat: 'ox'  },
+  { id: 'fe3',  label: 'Fe³⁺(aq)',   color: '#5A6B7A', bg: '#F5F7FA', cat: 'ox'  },
+  { id: 'ag1',  label: 'Ag⁺(aq)',    color: '#5A6B7A', bg: '#F5F7FA', cat: 'ox'  },
+  { id: 'mno4', label: 'MnO₄⁻(aq)',  color: '#5A6B7A', bg: '#F5F7FA', cat: 'ox'  },
+  { id: 'fe2',  label: 'Fe²⁺(aq)',   color: '#5A6B7A', bg: '#F5F7FA', cat: 'red' },
+  { id: 'zn',   label: 'Zn(s)',      color: '#5A6B7A', bg: '#F5F7FA', cat: 'red' },
+  { id: 'i',    label: 'I⁻(aq)',     color: '#5A6B7A', bg: '#F5F7FA', cat: 'red' },
+  { id: 'cu',   label: 'Cu(s)',      color: '#5A6B7A', bg: '#F5F7FA', cat: 'red' },
 ];
 
 let orDragId = null, orGhost = null, orSource = null;
@@ -1632,7 +1619,12 @@ function buildOxyredPool(){
   const pool = document.getElementById('drag-pool-oxyred');
   if(!pool) return;
   pool.innerHTML = '';
-  OXYRED_BADGES.forEach(b => pool.appendChild(makeOrBadge(b, 'drag-pool-oxyred')));
+  const ordre = OXYRED_BADGES.slice();
+  for(let i = ordre.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [ordre[i], ordre[j]] = [ordre[j], ordre[i]];
+  }
+  ordre.forEach(b => pool.appendChild(makeOrBadge(b, 'drag-pool-oxyred')));
 }
 
 function makeOrBadge(b, sourceId){
@@ -1761,51 +1753,52 @@ function glossFilter(){
   });
 }
 
-/* === Jeu 1 : construire la demi-équation en glissant les coefficients === */
+/* === Jeu 1 : construire la demi-équation en glissant les coefficients (souris et tactile) === */
 (function(){
-  var draggedNum = null;
-  var originBank = null;
-
-  function attachNumEvents(tile){
-    tile.addEventListener('dragstart', function(e){
-      draggedNum = tile;
-      originBank = tile.closest('.dnd-bank');
-      tile.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-    });
-    tile.addEventListener('dragend', function(){
-      tile.classList.remove('dragging');
-    });
+  var tile = null, ghost = null, couple = null;
+  function blankAt(e){
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var bl = el && el.closest('.dnd-blank');
+    return bl && bl.getAttribute('data-couple') === couple ? bl : null; // pas de mélange entre couples
   }
-  document.querySelectorAll('.dnd-num').forEach(attachNumEvents);
-
-  document.querySelectorAll('.dnd-blank').forEach(function(blank){
-    blank.addEventListener('dragover', function(e){
+  function move(e){
+    if(!tile) return;
+    e.preventDefault();
+    ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+    var over = blankAt(e);
+    document.querySelectorAll('.dnd-blank').forEach(function(b){ b.classList.toggle('over', b === over); });
+  }
+  function end(e){
+    if(!tile) return;
+    var bl = e.type === 'pointerup' ? blankAt(e) : null;
+    var bank = document.querySelector('.dnd-bank[data-couple="'+couple+'"]');
+    var from = tile.closest('.dnd-blank');
+    if(bl && bl !== from){
+      if(bl.firstChild) bank.appendChild(bl.firstChild);
+      bl.appendChild(tile);
+      bl.classList.remove('correct','incorrect');
+    } else if(!bl && from && e.type === 'pointerup'){
+      bank.appendChild(tile);
+    }
+    if(from) from.classList.remove('correct','incorrect');
+    document.querySelectorAll('.dnd-blank.over').forEach(function(b){ b.classList.remove('over'); });
+    tile.classList.remove('dragging'); ghost.remove(); tile = ghost = null;
+  }
+  document.querySelectorAll('.dnd-num').forEach(function(t){
+    t.addEventListener('pointerdown', function(e){
+      if(tile || (e.pointerType === 'mouse' && e.button !== 0)) return;
       e.preventDefault();
-      blank.classList.add('over');
-    });
-    blank.addEventListener('dragleave', function(){
-      blank.classList.remove('over');
-    });
-    blank.addEventListener('drop', function(e){
-      e.preventDefault();
-      blank.classList.remove('over');
-      if(!draggedNum) return;
-      var couple = blank.getAttribute('data-couple');
-      // Ne mélange pas les jetons entre couples différents
-      var draggedCouple = originBank ? originBank.getAttribute('data-couple') : (draggedNum.closest('.dnd-blank') ? draggedNum.closest('.dnd-blank').getAttribute('data-couple') : null);
-      if(draggedCouple !== couple){
-        return;
-      }
-      // Remet l'ancien jeton du blanc dans sa banque d'origine
-      var bank = document.querySelector('.dnd-bank[data-couple="'+couple+'"]');
-      if(blank.firstChild){
-        bank.appendChild(blank.firstChild);
-      }
-      blank.appendChild(draggedNum);
-      blank.classList.remove('correct','incorrect');
+      tile = t;
+      couple = t.closest('.dnd-bank, .dnd-blank').getAttribute('data-couple');
+      ghost = t.cloneNode(true);
+      ghost.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);opacity:.9;left:'+e.clientX+'px;top:'+e.clientY+'px;';
+      document.body.appendChild(ghost);
+      t.classList.add('dragging');
     });
   });
+  document.addEventListener('pointermove', move, {passive:false});
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
 })();
 
 function checkHalfEq(couple){
@@ -1828,13 +1821,13 @@ function checkHalfEq(couple){
   fb.classList.add('show');
   if(filled < total){
     fb.className = 'dnd-feedback show partial';
-    fb.textContent = 'Complétez toutes les cases avant de vérifier (' + filled + '/' + total + ').';
+    fb.textContent = 'Complète toutes les cases avant de vérifier (' + filled + '/' + total + ').';
   } else if(correct === total){
     fb.className = 'dnd-feedback show ok';
     fb.textContent = '✓ Demi-équation correctement équilibrée !';
   } else {
     fb.className = 'dnd-feedback show partial';
-    fb.textContent = correct + ' / ' + total + ' coefficients corrects. Reprenez les étapes de la méthode pour les cases en rouge.';
+    fb.textContent = correct + ' / ' + total + ' coefficients corrects. Reprends les étapes de la méthode pour les cases en rouge.';
   }
 }
 
@@ -1848,43 +1841,35 @@ function resetHalfEq(couple){
   fb.classList.remove('show');
 }
 
-/* === Jeu 2 : réordonner les étapes de la méthode === */
+/* === Jeu 2 : réordonner les étapes (souris : toute l'étiquette ; tactile : poignée ☰) === */
 (function(){
-  var draggedItem = null;
-  var list = document.getElementById('reorderList');
-  list.querySelectorAll('.reorder-item').forEach(attachReorderEvents);
-
-  function attachReorderEvents(item){
-    item.addEventListener('dragstart', function(){
-      draggedItem = item;
-      setTimeout(function(){ item.classList.add('dragging'); }, 0);
-    });
-    item.addEventListener('dragend', function(){
-      item.classList.remove('dragging');
-    });
-  }
-  list.addEventListener('dragover', function(e){
-    e.preventDefault();
-    var afterEl = getDragAfterElement(list, e.clientY);
-    if(!draggedItem) return;
-    if(afterEl == null){
-      list.appendChild(draggedItem);
-    } else {
-      list.insertBefore(draggedItem, afterEl);
+  var list = document.getElementById('reorderList'), item = null;
+  list.querySelectorAll('.reorder-item').forEach(function(it){
+    if(!it.querySelector('.handle')){
+      var h = document.createElement('span');
+      h.className = 'handle'; h.textContent = '☰'; h.setAttribute('aria-hidden','true');
+      it.insertBefore(h, it.firstChild);
     }
+    it.addEventListener('pointerdown', function(e){
+      if(item || (e.pointerType === 'mouse' ? e.button !== 0 : !e.target.closest('.handle'))) return;
+      e.preventDefault();
+      item = it; it.classList.add('dragging');
+    });
   });
-  function getDragAfterElement(container, y){
-    var items = [].slice.call(container.querySelectorAll('.reorder-item:not(.dragging)'));
-    return items.reduce(function(closest, child){
-      var box = child.getBoundingClientRect();
-      var offset = y - box.top - box.height/2;
-      if(offset < 0 && offset > closest.offset){
-        return {offset: offset, element: child};
-      } else {
-        return closest;
-      }
-    }, {offset: -Infinity}).element;
-  }
+  document.addEventListener('pointermove', function(e){
+    if(!item) return;
+    e.preventDefault();
+    var next = null;
+    [].slice.call(list.querySelectorAll('.reorder-item:not(.dragging)')).some(function(c){
+      var r = c.getBoundingClientRect();
+      if(e.clientY < r.top + r.height/2){ next = c; return true; }
+      return false;
+    });
+    if(item.nextElementSibling !== next) list.insertBefore(item, next);
+  }, {passive:false});
+  function end(){ if(item){ item.classList.remove('dragging'); item = null; } }
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
 })();
 
 function checkReorder(){
@@ -1907,7 +1892,7 @@ function checkReorder(){
     fb.textContent = '✓ Parfait, les étapes sont dans le bon ordre !';
   } else {
     fb.className = 'dnd-feedback show partial';
-    fb.textContent = 'Certaines étapes ne sont pas encore à la bonne place (en rouge). Réessayez.';
+    fb.textContent = 'Certaines étapes ne sont pas encore à la bonne place (en rouge). Réessaie.';
   }
 }
 
@@ -1930,7 +1915,7 @@ function checkSelectSet(ids, answers, fbId){
   var vals = ids.map(function(id){ return document.getElementById(id).value; });
   if(vals.some(function(v){ return v === ''; })){
     fb.className = 'exo-fb ko';
-    fb.textContent = 'Complétez tous les coefficients avant de vérifier.';
+    fb.textContent = 'Complète tous les coefficients avant de vérifier.';
     return;
   }
   var ok = vals.every(function(v, i){ return v === answers[i]; });
@@ -1939,7 +1924,7 @@ function checkSelectSet(ids, answers, fbId){
     fb.textContent = '✓ Correct !';
   } else {
     fb.className = 'exo-fb ko';
-    fb.textContent = '✗ Ce n\'est pas encore correct. Reprenez la méthode en 8 étapes (onglet Méthode & TD) : équilibrez d\'abord chaque demi-équation séparément.';
+    fb.textContent = '✗ Ce n\'est pas encore correct. Reprends la méthode en 8 étapes (onglet Méthode & TD) : équilibre d\'abord chaque demi-équation séparément.';
   }
 }
 
