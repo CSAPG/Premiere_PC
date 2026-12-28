@@ -590,7 +590,7 @@ table.groupes td{padding:12px;border:1px solid var(--gris-bord);text-align:cente
       <div class="cours-img-flex">
         <div>
           <p style="font-size:.85rem;line-height:1.6">Une bande est dite <strong>« forte »</strong> lorsque la transmittance est faible (le creux descend bas). Une bande est dite <strong>« large »</strong> si elle s'étale sur un intervalle de nombre d'onde important.</p>
-          <div class="exemple-box"><strong>Exemple :</strong> un groupe carbonyle est identifié par la présence de <strong>deux</strong> bandes de vibration caractéristiques (la molécule contient une liaison C=O ET une liaison C–H), contrairement à un groupe hydroxyle qui est identifié par une <strong>seule</strong> bande large (liaison O–H).</div>
+          <div class="exemple-box"><strong>Exemple :</strong> un groupe carboxyle est identifié par la présence de <strong>deux</strong> bandes de vibration caractéristiques (liaison O–H et liaison C=O), contrairement à un groupe hydroxyle qui est identifié par une <strong>seule</strong> bande large (liaison O–H).</div>
         </div>
         <div class="cours-img-box">
           <img src="IR-hydroxyle-carboxyle.png" alt="Comparaison de deux spectres IR : le groupe carboxyle présente deux bandes (O-H et C=O) alors que le groupe hydroxyle ne présente qu'une bande O-H">
@@ -605,6 +605,7 @@ table.groupes td{padding:12px;border:1px solid var(--gris-bord);text-align:cente
       <tr><td>O–H (acide carboxylique)</td><td>2600 – 3200</td><td>forte et large</td></tr>
       <tr><td>C=O (carbonyle)</td><td>1700 – 1760</td><td>forte et fine</td></tr>
     </table>
+    <p style="font-size:.82rem;color:var(--texte-leger);margin-top:6px">Ces intervalles varient légèrement d'une table à l'autre : dans un exercice, utiliser les valeurs fournies par l'énoncé.</p>
 
     <div class="subtitle">🔬 Simulateur : reconnaître un spectre IR</div>
     <p style="font-size:.85rem;color:var(--texte-leger);margin-bottom:6px">Choisis une famille de composé pour observer l'allure typique de son spectre IR.</p>
@@ -1261,7 +1262,7 @@ table.groupes td{padding:12px;border:1px solid var(--gris-bord);text-align:cente
       <div class="qcm-opt" onclick="qcmCheck(this,false)">Des échantillons du produit brut prélevés à deux étapes différentes de la synthèse</div>
       <div class="qcm-opt" onclick="qcmCheck(this,false)">Des témoins négatifs, qui ne doivent présenter aucune tache</div>
     </div>
-    <div class="qi-expl show" style="margin-top:8px">Les dépôts 1 (bornéol de référence) et 3 (camphre de référence) servent de repères : une espèce du dépôt 2 migre à la même hauteur qu'une référence si et seulement si elle lui est identique (même rapport frontal R<sub>f</sub>).</div>
+    <div class="qi-expl show" style="margin-top:8px">Les dépôts 1 (bornéol de référence) et 3 (camphre de référence) servent de repères : une espèce du dépôt 2 migre à la même hauteur qu'une référence lorsqu'elle lui est identique (même rapport frontal R<sub>f</sub>).</div>
   </div>
 
   <div class="activite-q">
@@ -1534,11 +1535,11 @@ table.groupes td{padding:12px;border:1px solid var(--gris-bord);text-align:cente
     <p style="font-size:.85rem;font-weight:700;margin-bottom:6px">Question 1 — Que peut-on conclure de ce spectre IR ?</p>
     <div style="font-size:.8rem;color:var(--texte-leger);margin:2px 0 8px">👉 Choisis ta réponse :</div>
     <div class="qcm-opts">
-      <div class="qcm-opt" onclick="qcmCheck(this,true)">La bande O–H de l'alcool a disparu : le réactif limitant a été (quasi) totalement consommé</div>
-      <div class="qcm-opt" onclick="qcmCheck(this,false)">On observe toujours la bande O–H de l'alcool</div>
+      <div class="qcm-opt" onclick="qcmCheck(this,true)">Aucune bande O–H n'est visible : le produit isolé ne contient plus ni alcool ni acide en quantité détectable</div>
+      <div class="qcm-opt" onclick="qcmCheck(this,false)">Le produit isolé contient encore beaucoup d'alcool ou d'acide</div>
       <div class="qcm-opt" onclick="qcmCheck(this,false)">L'IR ne permet pas d'obtenir d'information ici</div>
     </div>
-    <div class="qi-expl show" style="margin-top:8px">L'absence de bande large entre 2500 et 3400 cm⁻¹ montre qu'il ne reste (quasiment) plus de liaison O–H : le réactif limitant (l'alcool) a bien été consommé par la réaction.</div>
+    <div class="qi-expl show" style="margin-top:8px">L'absence de bande large entre 2500 et 3400 cm⁻¹ montre que le produit isolé ne contient plus de liaison O–H en quantité détectable, ni celle de l'alcool, ni celle de l'acide introduit en excès (éliminé lors de la purification). Le spectre du produit isolé renseigne sur sa pureté.</div>
 
     <p style="font-size:.85rem;font-weight:700;margin:16px 0 6px">Question 2 — Quelle formule permet de calculer le rendement η&nbsp;?</p>
     <div style="font-size:.8rem;color:var(--texte-leger);margin:2px 0 8px">👉 Choisis ta réponse :</div>
@@ -1977,14 +1978,7 @@ table.groupes td{padding:12px;border:1px solid var(--gris-bord);text-align:cente
 
       <a href="https://www.hatier-clic.fr/miniliens/mie/9782401058705/pc-1_qcm_chap_6/index.html" target="_blank" rel="noopener" style="text-decoration:none;">
         <div class="bilan-card" style="cursor:pointer;transition:box-shadow 0.2s;border-left:4px solid var(--rouge);" onmouseover="this.style.boxShadow='0 4px 16px rgba(192,57,43,0.18)'" onmouseout="this.style.boxShadow=''">
-          <h4 style="color:var(--rouge);">📝 QCM — Hatier (chapitre 5)</h4>
-          <p style="font-size:0.82rem;color:var(--texte-leger);margin-top:4px;line-height:1.5;">QCM d'entraînement du manuel Hatier.</p>
-        </div>
-      </a>
-
-      <a href="https://www.hatier-clic.fr/miniliens/mie/9782401058705/pc-1_qcm_chap_6/index.html" target="_blank" rel="noopener" style="text-decoration:none;">
-        <div class="bilan-card" style="cursor:pointer;transition:box-shadow 0.2s;border-left:4px solid var(--rouge);" onmouseover="this.style.boxShadow='0 4px 16px rgba(192,57,43,0.18)'" onmouseout="this.style.boxShadow=''">
-          <h4 style="color:var(--rouge);">📝 QCM — Hatier (chapitre 5)</h4>
+          <h4 style="color:var(--rouge);">📝 QCM — Hatier (chapitre 6)</h4>
           <p style="font-size:0.82rem;color:var(--texte-leger);margin-top:4px;line-height:1.5;">QCM d'entraînement du manuel Hatier.</p>
         </div>
       </a>
@@ -2098,6 +2092,21 @@ function irAnimateScene(scene){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
@@ -2105,7 +2114,7 @@ function FCR(f,c,r){
 }
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -2141,8 +2150,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
