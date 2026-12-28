@@ -785,7 +785,6 @@ table.avt input.incorrect{border-color:var(--rouge);background:var(--rouge-clair
           <button class="qcm-opt" onclick="selectQCM(this,0)">x_max(A) = n₀(A)/1 et x_max(B) = n₀(B)/2 ; on garde la plus petite des deux valeurs</button>
           <button class="qcm-opt" onclick="selectQCM(this,1)">x_max(A) = n₀(A)/2 et x_max(B) = n₀(B)/1 ; on garde la plus petite des deux valeurs</button>
           <button class="qcm-opt" onclick="selectQCM(this,2)">x_max(A) = n₀(A)/1 et x_max(B) = n₀(B)/2 ; on additionne les deux valeurs</button>
-          <button class="qcm-opt" onclick="selectQCM(this,2)">x_max = n₀(A)/1 + n₀(B)/2</button>
         </div>
         <div class="exo-fb" id="mex1formFb" style="display:none;"></div>
       </div>
@@ -1402,7 +1401,6 @@ etat_systeme(xf)
           <button class="qcm-opt" onclick="selectQCM(this,0)">x_max(A) = n₀(A)/2 et x_max(B) = n₀(B)/1 ; on garde la plus petite des deux valeurs</button>
           <button class="qcm-opt" onclick="selectQCM(this,1)">x_max(A) = n₀(A)/1 et x_max(B) = n₀(B)/2 ; on garde la plus petite des deux valeurs</button>
           <button class="qcm-opt" onclick="selectQCM(this,2)">x_max(A) = n₀(A)/2 et x_max(B) = n₀(B)/1 ; on additionne les deux valeurs</button>
-          <button class="qcm-opt" onclick="selectQCM(this,2)">x_max = n₀(A)/2 + n₀(B)/1</button>
         </div>
         <div class="exo-fb" id="exB1formFb" style="display:none;"></div>
       </div>
@@ -1699,7 +1697,7 @@ etat_systeme(xf)
 
     <div class="exo-box">
       <h5><span class="diff-badge d5">APPLICATION</span>Contrôle qualité d'une eau oxygénée</h5>
-      <div class="exo-enonce">Un volume V₀ = 10,0 mL d'une solution commerciale d'eau oxygénée (H₂O₂) est titré par une solution de permanganate de potassium de concentration C = 2,0×10⁻² mol·L⁻¹ selon la réaction 2 MnO₄⁻(aq) + 5 H₂O₂(aq) + 6 H⁺(aq) → 2 Mn²⁺(aq) + 5 O₂(g) + 8 H₂O(l). L'équivalence est obtenue pour V<sub>éq</sub> = 12,0 mL. Calculer la quantité de matière d'H₂O₂ initialement présente, n(H₂O₂) (en mmol).</div>
+      <div class="exo-enonce">Un volume V₀ = 10,0 mL d'une solution diluée d'eau oxygénée (H₂O₂) est titré par une solution de permanganate de potassium de concentration C = 2,0×10⁻² mol·L⁻¹ selon la réaction 2 MnO₄⁻(aq) + 5 H₂O₂(aq) + 6 H⁺(aq) → 2 Mn²⁺(aq) + 5 O₂(g) + 8 H₂O(l). L'équivalence est obtenue pour V<sub>éq</sub> = 12,0 mL. Calculer la quantité de matière d'H₂O₂ initialement présente, n(H₂O₂) (en mmol).</div>
 
       <div class="activite-q">
         <div class="qnum">Étape 1 — Formule</div>
@@ -2475,7 +2473,7 @@ var titrCouplesData = {
 var titrState = null;
 var titrInterval = null;
 
-function titrFmt(n){ return n.toFixed(2).replace('.', ','); }
+function titrFmt(n){ return (n !== 0 && Math.abs(n) < 0.1 ? n.toFixed(4).replace(/0{1,2}$/,'') : n.toFixed(2)).replace('.', ','); }
 
 function titrCoupleChange(){
   var key = document.getElementById('titrCouple').value;
@@ -2699,7 +2697,7 @@ function p80CheckM100(){
   var mdebut = (ni2 / 1000) * P80_M;
   var expected = mdebut * 100 / P80_MECH;
   var msgOk = FCR('m(I₂) = m(I₂,début) × m / m_éch, avec m_éch = ρ × V_B', 'm(I₂) = ' + mdebut.toFixed(3).replace('.', ',') + ' × 100 / 10,1', 'm(I₂) ≈ ' + expected.toFixed(2).replace('.', ',') + ' g pour 100 g de Bétadine®');
-  var msgKo = "Ce n'est pas ça. Calcule d'abord m_éch = ρ × V_B = 1,01 × 10,0×10⁻³ ≈ 10,1 g, puis utilise la proportionnalité m(I₂) = m(I₂,début) × 100 / m_éch.";
+  var msgKo = "Ce n'est pas ça. Calcule d'abord m_éch = ρ × V_B = 1,01 × 10,0×10⁻³ = 1,01×10⁻² kg = 10,1 g, puis utilise la proportionnalité m(I₂) = m(I₂,début) × 100 / m_éch.";
   checkNum('p80m100', expected, 0.06, 'p80m100Fb', msgOk, msgKo);
 }
 function p80CorrectM100(){
@@ -2757,7 +2755,7 @@ function tp1Correction(exp){
   var d = tp1Data[exp];
   var pre = 'tp1_e'+exp+'_';
   document.getElementById(pre+'fb').className = 'exo-fb correction';
-  document.getElementById(pre+'fb').innerHTML = '💡 n₀(I₂) = '+d.ni2.toFixed(2)+' mmol ; n₀(S₂O₃²⁻) = '+d.ns.toFixed(2)+' mmol → x_max = '+(exp===1?'0,10':'0,20')+' mmol ('+(exp===1?'I₂ limitant':'S₂O₃²⁻ limitant')+'). État final : n(I₂) = '+d.ni2f.toFixed(2)+' ; n(S₂O₃²⁻) = '+d.nsf.toFixed(2)+' ; n(I⁻) = '+d.nif.toFixed(2)+' ; n(S₄O₆²⁻) = '+d.nsof.toFixed(2)+' mmol.';
+  document.getElementById(pre+'fb').innerHTML = '💡 n₀(I₂) = '+d.ni2.toFixed(2).replace('.',',')+' mmol ; n₀(S₂O₃²⁻) = '+d.ns.toFixed(2).replace('.',',')+' mmol → x_max = '+(exp===1?'0,10':'0,20')+' mmol ('+(exp===1?'I₂ limitant':'S₂O₃²⁻ limitant')+'). État final : n(I₂) = '+d.ni2f.toFixed(2).replace('.',',')+' ; n(S₂O₃²⁻) = '+d.nsf.toFixed(2).replace('.',',')+' ; n(I⁻) = '+d.nif.toFixed(2).replace('.',',')+' ; n(S₄O₆²⁻) = '+d.nsof.toFixed(2).replace('.',',')+' mmol.';
 }
 function tp1Reset(exp){
   var pre = 'tp1_e'+exp+'_';
