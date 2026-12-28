@@ -228,6 +228,7 @@ button.cap-toggle:hover{background:#1e4466}
   .activite-photo-row{flex-direction:column;align-items:center}
 }
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -508,7 +509,7 @@ button.cap-toggle:hover{background:#1e4466}
     <p style="font-size:.9rem;line-height:1.6">Dans un référentiel donné, si un système de masse m constante est soumis à une ou plusieurs forces, le vecteur variation de vitesse <span class="vec">Δv</span> de ce système pendant une durée très courte Δt et la somme des forces <span class="vec">ΣF</span> sont reliés — de façon approchée, valable pour Δt petit — par la relation suivante :</p>
 
     <div class="formula"><span class="vec">ΣF</span> = m × <span class="vec">Δv</span> / Δt
-      <div class="legend">• <span class="vec">ΣF</span> en N (somme vectorielle des forces appliquées) &nbsp; • m en kg (masse du système) &nbsp; • <span class="vec">Δv</span> en m·s⁻¹ &nbsp; • Δt en s (durée très courte)<br>Ces deux vecteurs <span class="vec">ΣF</span> et <span class="vec">Δv</span> sont <strong>colinéaires</strong>, de même sens.</div>
+      <div class="legend">• <span class="vec">ΣF</span> en N (somme vectorielle des forces appliquées) &nbsp; • m en kg (masse du système) &nbsp; • <span class="vec">Δv</span> en m·s⁻¹ &nbsp; • Δt en s (durée très courte qui sépare les deux vitesses)<br><strong>Attention :</strong> si <span class="vec">Δv</span><sub>i</sub> = <span class="vec">v</span><sub>i+1</sub> − <span class="vec">v</span><sub>i-1</sub>, cette durée vaut 2Δt, avec Δt l'intervalle entre deux positions successives.<br>Ces deux vecteurs <span class="vec">ΣF</span> et <span class="vec">Δv</span> sont <strong>colinéaires</strong>, de même sens.</div>
     </div>
 
     <div class="sim-box">
@@ -610,7 +611,7 @@ button.cap-toggle:hover{background:#1e4466}
 
     <div class="sim-box">
       <div class="card-title" style="margin-bottom:10px"><span class="icon" style="background:var(--bleu-clair)">📷</span>Chronophotographie interactive et construction de <span class="vec">Δv</span><sub>i</sub></div>
-      <p style="font-size:.83rem;color:var(--texte-leger);margin-bottom:10px">Choisis la phase, lance l'animation pour voir les positions apparaître les unes après les autres, puis utilise le curseur pour choisir un point M<sub>i</sub> et observer la construction du vecteur <span class="vec">Δv</span><sub>i</sub> = <span class="vec">v</span><sub>i</sub> − <span class="vec">v</span><sub>i-1</sub> à partir des vitesses mesurées aux points encadrants. <em>(Vecteurs représentés côte à côte pour la lisibilité : ils sont en réalité tous verticaux, colinéaires.)</em></p>
+      <p style="font-size:.83rem;color:var(--texte-leger);margin-bottom:10px">Choisis la phase, lance l'animation pour voir les positions apparaître les unes après les autres, puis utilise le curseur pour choisir un point M<sub>i</sub> et observer la construction du vecteur <span class="vec">Δv</span><sub>i</sub> = <span class="vec">v</span><sub>i</sub> − <span class="vec">v</span><sub>i-1</sub> à partir de deux vitesses mesurées successives (durée Δt = 0,100 s, alors que dans le cours on utilise v<sub>i+1</sub> et v<sub>i-1</sub>, séparées de 2Δt). <em>(Vecteurs représentés côte à côte pour la lisibilité : ils sont en réalité tous verticaux, colinéaires.)</em></p>
 
       <div class="sim-caselist" id="trampoPhase">
         <button type="button" class="sub-tab-btn active" data-phase="montee" onclick="selectTrampoPhase('montee',this)">⬆ Phase de montée</button>
@@ -677,7 +678,7 @@ button.cap-toggle:hover{background:#1e4466}
       <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir la correction</button>
       <div class="reveal-body">
         <strong>En M<sub>2</sub> (montée) :</strong> v<sub>1,y</sub> = 11,6 m·s⁻¹ ; v<sub>2,y</sub> = 10,6 m·s⁻¹, donc Δv<sub>2,y</sub> = 10,6 − 11,6 = −1,0 m·s⁻¹.<br>
-        <strong>En M<sub>9</sub> (descente) :</strong> v<sub>8,y</sub> = −6,86 m·s⁻¹ ; v<sub>9,y</sub> = −7,84 m·s⁻¹, donc Δv<sub>9,y</sub> = −7,84 − (−6,86) = −0,98 ≈ −1,0 m·s⁻¹.<br>
+        <strong>En M<sub>9</sub> (descente) :</strong> v<sub>8,y</sub> = −7,84 m·s⁻¹ ; v<sub>9,y</sub> = −8,82 m·s⁻¹, donc Δv<sub>9,y</sub> = −8,82 − (−7,84) = −0,98 ≈ −1,0 m·s⁻¹.<br>
         Dans les deux cas, Δv<sub>y</sub> est <strong>négatif et quasi constant</strong> (≈ −1,0 m·s⁻¹ tous les 0,100 s) : le vecteur <span class="vec">Δv</span> pointe donc toujours dans le sens contraire de Oy, c'est-à-dire <strong>vers le bas</strong>, aussi bien en montée qu'en descente.
       </div>
     </div>
@@ -751,7 +752,7 @@ button.cap-toggle:hover{background:#1e4466}
       <div class="qnum">QUESTION 2.c — Exploitation</div>
       <div class="qtext">Comment peux-tu <strong>tester quantitativement</strong> la relation approchée <span class="vec">ΣF</span> = m·<span class="vec">Δv</span>/Δt à partir de tes mesures ?</div>
       <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir une proposition de méthode</button>
-      <div class="reveal-body">On mesure ‖<span class="vec">Δv</span>‖ à partir du pointage vidéo, on connaît m (pesée) et Δt (réglage de la caméra), on calcule m·‖<span class="vec">Δv</span>‖/Δt et on compare cette valeur à ‖<span class="vec">P</span>‖ = m·g. Un écart raisonnable (quelques %) valide la relation, aux incertitudes de mesure près.</div>
+      <div class="reveal-body">On mesure ‖<span class="vec">Δv</span>‖ à partir du pointage vidéo, on connaît m (pesée) et Δt, durée qui sépare les deux vitesses utilisées (réglage de la caméra), on calcule m·‖<span class="vec">Δv</span>‖/Δt et on compare cette valeur à ‖<span class="vec">P</span>‖ = m·g. Un écart raisonnable (quelques %) valide la relation, aux incertitudes de mesure près.</div>
     </div>
   </div>
 
@@ -1021,25 +1022,25 @@ button.cap-toggle:hover{background:#1e4466}
       <div class="fcr-step">
         <label class="fcr-label">1. Formule — quelle grandeur calculer en premier ?</label>
         <div class="qcm-opts">
-          <div class="qcm-opt" onclick="fcrFormule('exD1',this,true)">Δv = v<sub>i+1</sub> − v<sub>i-1</sub>, puis ΣF = m×|Δv|/Δt</div>
-          <div class="qcm-opt" onclick="fcrFormule('exD1',this,false)">ΣF = m×v<sub>i+1</sub>/Δt directement</div>
+          <div class="qcm-opt" onclick="fcrFormule('exD1',this,true)">Δv = v<sub>i+1</sub> − v<sub>i-1</sub>, puis ΣF = m×|Δv|/(2Δt)</div>
+          <div class="qcm-opt" onclick="fcrFormule('exD1',this,false)">ΣF = m×v<sub>i+1</sub>/(2Δt) directement</div>
         </div>
       </div>
       <div class="fcr-step" id="exD1-calc-step">
-        <label class="fcr-label">2. Calcul — attention : Δt = (2Δt)/2 = 0,50 s</label>
+        <label class="fcr-label">2. Calcul — attention : la durée à utiliser est celle qui sépare les deux vitesses, soit 2Δt = 1,0 s</label>
         <p style="font-size:.82rem;color:var(--texte-leger);margin-bottom:6px">Δv = 9,0 − 12,0 = −3,0 m·s⁻¹ (le mouvement ralentit) ; on utilise |Δv| = 3,0 m·s⁻¹ pour la norme de la force.</p>
-        <input type="text" id="exD1-calc" class="blank-in" placeholder="70×3.0/0.50" style="width:100%;max-width:320px">
-        <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exD1',420,0.05)">Vérifier le calcul</button></div>
+        <input type="text" id="exD1-calc" class="blank-in" placeholder="masse×variation de vitesse/durée" style="width:100%;max-width:320px">
+        <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exD1',210,0.05)">Vérifier le calcul</button></div>
         <div class="exo-fb" id="exD1-calc-fb"></div>
       </div>
       <div class="fcr-step" id="exD1-result-step">
         <label class="fcr-label">3. Résultat</label>
         <input type="text" id="exD1-result" class="blank-in" placeholder="en N"> N
-        <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exD1',420,0.03,'ΣF ≈ 4,2×10² N, dirigée vers l\'arrière du skieur (sens opposé au mouvement)')">Vérifier le résultat</button></div>
+        <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exD1',210,0.03,'ΣF ≈ 2,1×10² N, dirigée vers l\'arrière du skieur (sens opposé au mouvement)')">Vérifier le résultat</button></div>
         <div class="exo-fb" id="exD1-result-fb"></div>
       </div>
       <div class="fcr-step exo-btn-row">
-        <button class="btn-reveal" onclick="fcrCorrection('exD1','ΣF = m×|Δv|/Δt, avec Δt = (2Δt)/2','ΣF = 70×3,0/0,50','ΣF ≈ 4,2×10² N, dirigée vers l\'arrière (sens opposé au mouvement, car le skieur ralentit)')">🔎 Correction</button>
+        <button class="btn-reveal" onclick="fcrCorrection('exD1','ΣF = m×|Δv|/(2Δt) (durée séparant les deux vitesses)','ΣF = 70×3,0/1,0','ΣF ≈ 2,1×10² N, dirigée vers l\'arrière (sens opposé au mouvement, car le skieur ralentit)')">🔎 Correction</button>
         <button class="exo-btn-secondary" onclick="fcrReset('exD1')">↺ Recommencer</button>
       </div>
       <div class="exo-fb" id="exD1-correction"></div>
@@ -1095,7 +1096,7 @@ button.cap-toggle:hover{background:#1e4466}
       <div class="escape-stage" id="egStage3">
         <div id="egLock3" class="escape-locked">🔒 Résous d'abord la station 2.</div>
         <div id="egContent3" style="display:none">
-          <div class="escape-log">Station 3 — Un point décrit un mouvement <b>curviligne</b> à valeur de vitesse <b>constante</b> (comme le satellite de l'activité 4). Le troisième chiffre est le nombre de caractéristiques du vecteur vitesse qui changent entre M<sub>i-1</sub> et M<sub>i+1</sub> (direction / sens / valeur) ?</div>
+          <div class="escape-log">Station 3 — Un point décrit un mouvement <b>curviligne</b> à valeur de vitesse <b>constante</b> (comme le satellite de l'activité 4). On considère trois affirmations : « la direction du vecteur vitesse change », « le vecteur variation de vitesse est non nul », « la valeur de la vitesse change ». Le troisième chiffre est le nombre d'affirmations vraies.</div>
           <div class="escape-comp-grid" id="egPuzzle3">
             <div class="escape-comp-btn" onclick="egCheck(3,this,false)">0</div>
             <div class="escape-comp-btn" onclick="egCheck(3,this,false)">1</div>
@@ -1156,7 +1157,7 @@ button.cap-toggle:hover{background:#1e4466}
       <div class="bilan-card">
         <h4>Relation approchée</h4>
         <ul class="ke-list">
-          <li><span class="vec">ΣF</span> = m × <span class="vec">Δv</span> / Δt</li>
+          <li><span class="vec">ΣF</span> = m × <span class="vec">Δv</span> / Δt, avec Δt la durée séparant les deux vitesses</li>
           <li><span class="vec">ΣF</span> et <span class="vec">Δv</span> colinéaires, même sens</li>
           <li>Approche de la 2<sup>e</sup> loi de Newton (vue en Terminale)</li>
         </ul>
@@ -1195,7 +1196,7 @@ button.cap-toggle:hover{background:#1e4466}
       <div class="gloss-item" data-term="chronophotographie"><dt>Chronophotographie</dt><dd>Ensemble de positions successives d'un système en mouvement, relevées à intervalles de temps réguliers Δt.</dd></div>
       <div class="gloss-item" data-term="principe d'inertie"><dt>Principe d'inertie</dt><dd>Si la variation du vecteur vitesse d'un système est nulle, alors la somme des forces qui s'exercent sur lui est nulle (et réciproquement).</dd></div>
       <div class="gloss-item" data-term="contraposee"><dt>Contraposée (du principe d'inertie)</dt><dd>Si la variation du vecteur vitesse est non nulle, alors la somme des forces appliquées est non nulle (et réciproquement).</dd></div>
-      <div class="gloss-item" data-term="relation approchee somme des forces"><dt>Relation approchée</dt><dd><span class="vec">ΣF</span> = m×<span class="vec">Δv</span>/Δt : relation reliant, pour une durée Δt très courte, la somme des forces appliquées à un système et la variation de son vecteur vitesse.</dd></div>
+      <div class="gloss-item" data-term="relation approchee somme des forces"><dt>Relation approchée</dt><dd><span class="vec">ΣF</span> = m×<span class="vec">Δv</span>/Δt : relation reliant, pour une durée Δt très courte séparant les deux vitesses, la somme des forces appliquées à un système et la variation de son vecteur vitesse.</dd></div>
       <div class="gloss-item" data-term="mouvement rectiligne"><dt>Mouvement rectiligne</dt><dd>Mouvement dont la trajectoire est une droite ; le vecteur vitesse garde une direction constante.</dd></div>
       <div class="gloss-item" data-term="mouvement curviligne"><dt>Mouvement curviligne</dt><dd>Mouvement dont la trajectoire n'est pas une droite ; la direction du vecteur vitesse change au cours du temps.</dd></div>
       <div class="gloss-item" data-term="mouvement uniforme"><dt>Mouvement uniforme</dt><dd>Mouvement pour lequel la valeur (norme) du vecteur vitesse reste constante.</dd></div>
@@ -1411,6 +1412,21 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
@@ -1418,7 +1434,7 @@ function FCR(f,c,r){
 }
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -1454,8 +1470,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1902,15 +1917,14 @@ function renderMasseSim(){
    (Δt = 0,100 s). La phase de descente est supposée démarrer au sommet atteint en
    fin de montée (y ≈ 8,0 m), pour un vol continu. */
 /* offset : décalage entre le numéro de point M_i affiché et l'indice du tableau de
-   données (0 pour la montée ; 1 pour la descente, pour retomber exactement sur les
-   valeurs du corrigé : M8 -> 6,86 m·s⁻¹, M9 -> 7,84 m·s⁻¹) */
+   données (0 pour les deux phases : M8 -> 7,84 m·s⁻¹ et M9 -> 8,82 m·s⁻¹ en descente) */
 var trampoData = {
   montee:   { v:[12.5,11.6,10.6,9.61,8.63,7.65,6.67,5.69,4.71,3.73,2.75,1.77,0.79],
               y:[0.00,1.21,2.32,3.33,4.24,5.05,5.77,6.39,6.91,7.33,7.65,7.88,8.01],
               sign:1, offset:0 },
   descente: { v:[0.0,1.00,2.00,2.94,3.92,4.90,5.88,6.86,7.84,8.82,9.80,10.8,11.8],
               y:[8.01,7.96,7.81,7.56,7.22,6.78,6.24,5.60,4.87,4.04,3.10,2.07,0.94],
-              sign:-1, offset:1 }
+              sign:-1, offset:0 }
 };
 var trampoPhase = 'montee';
 var trampoRevealCount = 13;
@@ -1930,7 +1944,7 @@ function selectTrampoPhase(phase, btn){
   btn.classList.add('active');
   var slider = document.getElementById('trampoI');
   if(phase==='montee'){ slider.min=1; slider.max=12; slider.value=2; }
-  else { slider.min=2; slider.max=13; slider.value=9; }
+  else { slider.min=1; slider.max=12; slider.value=9; }
   if(trampoAnimTimer){ clearInterval(trampoAnimTimer); trampoAnimTimer=null; }
   trampoRevealCount = 13;
   selectTrampoStep(1);
@@ -2210,7 +2224,7 @@ var PY_SKELETON =
 "dvy = ___\n" +
 "\n" +
 "# --- Trace ---\n" +
-"echelle = 3e5   # facteur d'agrandissement de la fleche Δv pour la rendre visible\n" +
+"echelle = 4e3   # facteur d'agrandissement de la fleche Δv pour la rendre visible\n" +
 "fig, ax = plt.subplots(figsize=(5,5))\n" +
 "phi = np.linspace(0, 2*np.pi, 200)\n" +
 "ax.plot(R*np.cos(phi), R*np.sin(phi), color='lightgray')\n" +
@@ -2218,7 +2232,7 @@ var PY_SKELETON =
 "ax.plot(x[2], y[2], 'ro', label='M(i)')\n" +
 "ax.quiver(x[2], y[2], dvx*echelle, dvy*echelle, color='green', scale=1, scale_units='xy', angles='xy', width=0.01, label='Δv (amplifie)')\n" +
 "ax.set_aspect('equal')\n" +
-"ax.legend(loc='upper right', fontsize=8)\n" +
+"ax.legend(loc='lower left', fontsize=8)\n" +
 "ax.set_title('Vecteur variation de vitesse en M(i)')\n" +
 "plt.show()";
 
