@@ -516,6 +516,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
 .vdw-legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
 .vdw-legend-line{width:16px;height:3px;border-radius:2px;display:inline-block;flex:none}
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -687,7 +688,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
       <div class="card-title"><span class="icon" style="background:var(--vert-clair)">✏️</span>Exercice guidé</div>
       <p style="font-size:.9rem;line-height:1.7">En t'appuyant sur le tableau périodique et sur la méthode ci-dessus, établis le schéma de Lewis des espèces suivantes : O₂, H₂, N₂, H₂O, CO₂, NH₃, CH₄, HCl, H⁺, H₃O⁺, Na⁺, NH₄⁺, Cl⁻, OH⁻, O²⁻.</p>
       <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir une méthode de vérification</button>
-      <div class="reveal-body">Pour chaque espèce : (1) compte les électrons de valence disponibles, (2) plaçe les doublets liants entre atomes, (3) complète les octets/duets avec des doublets non liants, (4) repère les charges formelles (ions polyatomiques comme H₃O⁺ ou OH⁻) ou lacunes électroniques (H⁺). Tu réutiliseras ces schémas dans le sous-onglet <strong>② Géométrie VSEPR</strong> pour prévoir la forme de chaque entité.</div>
+      <div class="reveal-body">Pour chaque espèce : (1) compte les électrons de valence disponibles, (2) place les doublets liants entre atomes, (3) complète les octets/duets avec des doublets non liants, (4) repère les charges formelles (ions polyatomiques comme H₃O⁺ ou OH⁻) ou lacunes électroniques (H⁺). Tu réutiliseras ces schémas dans le sous-onglet <strong>② Géométrie VSEPR</strong> pour prévoir la forme de chaque entité.</div>
     </div>
   </div>
   <!-- /sub-lewis -->
@@ -970,7 +971,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
     <div class="card" style="border-left:4px solid var(--rouge)">
       <div class="card-title"><span class="icon" style="background:var(--rouge-clair)">❓</span>Problématique — pourquoi l'eau et l'huile ne se mélangent-elles pas ?</div>
       <div class="grid-2" style="align-items:center">
-        <p style="font-size:.9rem;line-height:1.7;margin:0">Quand on verse de l'huile dans de l'eau, les deux liquides refusent obstinément de se mélanger et forment deux phases distinctes. Cette étude de la polarité va te donner la première clé de l'explication : garde cette question en tête, tu la retrouveras — avec un rebondissement inattendu autour du savon — dans le sous-onglet <strong>⑤ Dissolution</strong>.</p>
+        <p style="font-size:.9rem;line-height:1.7;margin:0">Quand on verse de l'huile dans de l'eau, les deux liquides refusent obstinément de se mélanger et forment deux phases distinctes. Cette étude de la polarité va te donner la première clé de l'explication : garde cette question en tête, tu la retrouveras — avec un rebondissement inattendu autour du savon — dans la séquence 09.</p>
         <div style="text-align:center">
           <img src="eauethuile.png" alt="Bécher contenant de l'eau (molécules polaires) et de l'huile (molécules apolaires) qui restent en deux phases séparées, sans se mélanger" style="max-width:250px;width:100%;border-radius:10px;border:1.5px solid var(--gris-bord)">
         </div>
@@ -981,7 +982,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
       <span>⚠️ Piège classique : pourquoi ce n'est pas une question de masse volumique ?</span>
       <span>▾</span>
     </button>
-    <div class="accord-body">Non, ce n'est <strong>pas</strong> une question de masse volumique ! La densité explique seulement pourquoi l'huile surnage <strong>au-dessus</strong> de l'eau, pas pourquoi les deux liquides refusent de se mélanger. Preuve : l'acétone a une masse volumique proche de celle de l'huile (ρ ≈ 0,79 g/mL) et pourtant elle est parfaitement <strong>miscible</strong> à l'eau ; à l'inverse, le dichlorométhane est <strong>plus dense</strong> que l'eau (ρ ≈ 1,33 g/mL) et pourtant lui non plus ne s'y mélange pas. Densité proche ou non, miscible ou non : aucune corrélation. Ce qui compte vraiment, tu vas le découvrir, c'est la <strong>polarité</strong> des molécules.</div>
+    <div class="accord-body">Non, ce n'est <strong>pas</strong> une question de masse volumique ! La densité explique seulement pourquoi l'huile surnage <strong>au-dessus</strong> de l'eau, pas pourquoi les deux liquides refusent de se mélanger. Preuve : l'acétone a une masse volumique inférieure à celle de l'eau, comme l'huile (ρ ≈ 0,79 g/mL) et pourtant elle est parfaitement <strong>miscible</strong> à l'eau ; à l'inverse, le dichlorométhane est <strong>plus dense</strong> que l'eau (ρ ≈ 1,33 g/mL) et pourtant lui non plus ne s'y mélange pas. Densité proche ou non, miscible ou non : aucune corrélation. Ce qui compte vraiment, tu vas le découvrir, c'est la <strong>polarité</strong> des molécules.</div>
 
 
 
@@ -1382,9 +1383,9 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
 
       <div class="activite-q">
         <div class="qnum">QUESTION 1</div>
-        <div class="qtext">Indique si les molécules d'eau, de méthane, de dioxyde de carbone et d'ammoniac sont polaires ou apolaires (aide-toi des parties ① Géométrie et ② Polarité du Cours).</div>
+        <div class="qtext">Indique si les molécules d'eau, de méthane, de dioxyde de carbone et d'ammoniac sont polaires ou apolaires (aide-toi des parties ② Géométrie VSEPR et ③ Polarité du Cours).</div>
         <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir des éléments de réponse</button>
-        <div class="reveal-body">Eau (coudée) : polaire. Ammoniac (pyramidale) : polaire. Méthane (tétraédrique) et dioxyde de carbone (linéaire) : apolaires, malgré des liaisons polarisées, grâce à leur géométrie symétrique qui annule la somme vectorielle des moments dipolaires de liaison.</div>
+        <div class="reveal-body">Eau (coudée) : polaire. Ammoniac (pyramidale) : polaire. Méthane (tétraédrique) : apolaire, car les liaisons C–H sont pratiquement non polarisées (électronégativités très proches). Dioxyde de carbone (linéaire) : apolaire malgré ses liaisons C=O polarisées, car sa géométrie symétrique annule la somme vectorielle des moments dipolaires de liaison.</div>
       </div>
 
       <div class="activite-q">
@@ -1448,7 +1449,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
         <div class="qcm-opt" onclick="qcmCheck(this,true)">2 doublets non liants</div>
         <div class="qcm-opt" onclick="qcmCheck(this,false)">3 doublets non liants</div>
       </div>
-      <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle(\'open\')">Voir l'explication</button>
+      <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir l'explication</button>
       <div class="reveal-body">L'oxygène possède 6 électrons de valence. Il en utilise 2 (un par liaison) pour former les 2 liaisons covalentes O–H. Il lui reste donc 6 − 2 = 4 électrons non engagés dans une liaison, soit <strong>2 doublets non liants</strong>, ce qui complète bien son octet (2 doublets liants + 2 doublets non liants = 8 électrons).</div>
     </div>
   </div>
@@ -1848,14 +1849,28 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
        + '<span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
 function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(inputId).value);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1870,7 +1885,7 @@ function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
 /* ===== Applications en 3 étapes : Formule (QCM) → Calcul (expression) → Résultat ===== */
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -1906,8 +1921,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
