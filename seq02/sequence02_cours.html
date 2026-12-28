@@ -162,10 +162,7 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
 /* ── Visualiseur de spectre ── */
 .spectrum-wrap{background:var(--gris-fond);border:1.5px solid var(--gris-bord);border-radius:12px;padding:18px 20px;margin:14px 0}
 .spectrum-bar-track{position:relative;height:36px;border-radius:8px;margin:18px 4px 10px;
-  background:linear-gradient(to right,
-    #8b00ff 0%, #4b00ff 8%, #0022ff 16%, #0080ff 24%, #00c8e0 32%,
-    #00d89a 40%, #23d020 48%, #a0e000 56%, #f5e000 64%, #ffb000 72%,
-    #ff6a00 80%, #ff2a00 88%, #b00000 96%, #5a0000 100%);
+  background:linear-gradient(to right,#8b00ff 5%,#4b00ff 11%,#0022ff 17%,#0080ff 23%,#00c8e0 29%,#00d89a 35%,#23d020 41%,#a0e000 47%,#f5e000 53%,#ffb000 59%,#ff6a00 65%,#ff2a00 71%,#b00000 77%,#5a0000 100%);
   border:1px solid #ccc}
 .spectrum-bar-scale{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--texte-leger);margin:0 4px 14px}
 .spectrum-cursor{position:absolute;top:-8px;width:3px;height:52px;background:#1A2A3A;border-radius:2px;pointer-events:none;box-shadow:0 0 4px rgba(0,0,0,.5)}
@@ -219,7 +216,7 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
 .energy-domain-badge{padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700;background:#fff;border:1.5px solid var(--gris-bord);color:var(--texte-leger);transition:all .15s}
 .energy-domain-badge.active{background:var(--orange);border-color:var(--orange);color:#fff}
 .energy-spec-bar{position:relative;height:34px;border-radius:8px;margin:10px 4px 6px;border:1px solid #ccc;overflow:hidden}
-.energy-spec-bar.absorption{background:linear-gradient(to right,#8b00ff 0%,#4b00ff 8%,#0022ff 16%,#0080ff 24%,#00c8e0 32%,#00d89a 40%,#23d020 48%,#a0e000 56%,#f5e000 64%,#ffb000 72%,#ff6a00 80%,#ff2a00 88%,#b00000 96%,#5a0000 100%)}
+.energy-spec-bar.absorption{background:linear-gradient(to right,#8b00ff 0%,#4b00ff 6%,#0022ff 12%,#0080ff 18%,#00c8e0 24%,#00d89a 30%,#23d020 36%,#a0e000 42%,#f5e000 48%,#ffb000 54%,#ff6a00 60%,#ff2a00 66%,#b00000 72%,#5a0000 100%)}
 .energy-spec-bar.emission{background:#0d0d14}
 .energy-spec-marker{position:absolute;top:0;bottom:0;width:3px;background:#0a0a0a}
 .energy-spec-bar.emission .energy-spec-marker{width:5px;box-shadow:0 0 8px 3px currentColor}
@@ -434,7 +431,7 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
           </linearGradient>
         </defs>
         <!-- Fond fixe : le spectre continu ne disparaît jamais, seules les raies apparaissent/disparaissent -->
-        <rect width="200" height="130" rx="10" fill="#101020"/>
+        <rect width="200" height="130" rx="10" fill="#E8F1F8"/>
         <rect x="14" y="46" width="172" height="38" rx="4" fill="url(#hiconGrad)"/>
         <g class="hicon-lines">
           <rect x="31" y="46" width="3.4" height="38" fill="#0a0a0f" opacity=".9"/>
@@ -443,8 +440,8 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
           <rect x="122" y="46" width="3.6" height="38" fill="#0a0a0f" opacity=".92"/>
           <rect x="161" y="46" width="2" height="38" fill="#0a0a0f" opacity=".58"/>
         </g>
-        <text class="hicon-label-cont" x="100" y="104" font-family="Nunito, sans-serif" font-size="11" fill="#cfd6e6" text-anchor="middle">spectre continu</text>
-        <text class="hicon-label-abs" x="100" y="104" font-family="Nunito, sans-serif" font-size="11" fill="#cfd6e6" text-anchor="middle">raies d'absorption</text>
+        <text class="hicon-label-cont" x="100" y="104" font-family="Nunito, sans-serif" font-size="11" fill="#2D5F8A" text-anchor="middle">spectre continu</text>
+        <text class="hicon-label-abs" x="100" y="104" font-family="Nunito, sans-serif" font-size="11" fill="#2D5F8A" text-anchor="middle">raies d'absorption</text>
       </svg>
     </div>
   </div>
@@ -526,11 +523,12 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
       <thead><tr><th>Domaine</th><th>Longueur d'onde (ordre de grandeur)</th><th>Exemple d'application</th></tr></thead>
       <tbody>
         <tr><td>Ondes radio</td><td>&gt; 1 m</td><td>Radiodiffusion FM</td></tr>
-        <tr><td>Micro-ondes</td><td>≈ 1 cm à 1 m</td><td>Four à micro-ondes, wifi</td></tr>
+        <tr><td>Micro-ondes</td><td>1 mm – 1 m</td><td>Four à micro-ondes, wifi</td></tr>
         <tr><td>Infrarouge (IR)</td><td>800 nm – 1 mm</td><td>Télécommande, imagerie thermique</td></tr>
         <tr><td>Visible</td><td>400 nm – 800 nm</td><td>Vision humaine</td></tr>
         <tr><td>Ultraviolet (UV)</td><td>10 nm – 400 nm</td><td>Stérilisation, bronzage</td></tr>
-        <tr><td>Rayons X</td><td>&lt; 10 nm</td><td>Imagerie médicale (radiographie)</td></tr>
+        <tr><td>Rayons X</td><td>10 pm – 10 nm</td><td>Imagerie médicale (radiographie)</td></tr>
+        <tr><td>Rayons γ</td><td>&lt; 10 pm</td><td>Médecine nucléaire</td></tr>
       </tbody>
     </table>
   </div>
@@ -543,39 +541,39 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
       <div style="min-width:640px">
         <svg viewBox="0 0 1020 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:Nunito,sans-serif">
         <text x="8" y="30" font-size="12" fill="#5A6B7A">ν (Hz)</text>
-        <line x1="60" y1="42" x2="60" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="60" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10²⁰</text>
-        <line x1="120" y1="42" x2="120" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="120" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁹</text>
-        <line x1="180" y1="42" x2="180" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="180" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁸</text>
-        <line x1="240" y1="42" x2="240" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="240" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁷</text>
-        <line x1="300" y1="42" x2="300" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="300" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁶</text>
-        <line x1="360" y1="42" x2="360" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="360" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁵</text>
-        <line x1="420" y1="42" x2="420" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="420" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁴</text>
-        <line x1="480" y1="42" x2="480" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="480" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹³</text>
-        <line x1="540" y1="42" x2="540" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="540" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹²</text>
-        <line x1="600" y1="42" x2="600" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="600" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹¹</text>
-        <line x1="660" y1="42" x2="660" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="660" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁰</text>
-        <line x1="720" y1="42" x2="720" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="720" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁹</text>
-        <line x1="780" y1="42" x2="780" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="780" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁸</text>
-        <line x1="840" y1="42" x2="840" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="840" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁷</text>
-        <line x1="900" y1="42" x2="900" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="900" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁶</text>
-        <line x1="960" y1="42" x2="960" y2="50" stroke="#8a93a8" stroke-width="1"/>
-        <text x="960" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁵</text>
-        <line x1="20" y1="46" x2="970" y2="46" stroke="#3a4656" stroke-width="1.4"/>
+        <line x1="88.6" y1="42" x2="88.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="88.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10²⁰</text>
+        <line x1="148.6" y1="42" x2="148.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="148.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁹</text>
+        <line x1="208.6" y1="42" x2="208.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="208.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁸</text>
+        <line x1="268.6" y1="42" x2="268.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="268.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁷</text>
+        <line x1="328.6" y1="42" x2="328.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="328.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁶</text>
+        <line x1="388.6" y1="42" x2="388.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="388.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁵</text>
+        <line x1="448.6" y1="42" x2="448.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="448.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁴</text>
+        <line x1="508.6" y1="42" x2="508.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="508.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹³</text>
+        <line x1="568.6" y1="42" x2="568.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="568.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹²</text>
+        <line x1="628.6" y1="42" x2="628.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="628.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹¹</text>
+        <line x1="688.6" y1="42" x2="688.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="688.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10¹⁰</text>
+        <line x1="748.6" y1="42" x2="748.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="748.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁹</text>
+        <line x1="808.6" y1="42" x2="808.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="808.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁸</text>
+        <line x1="868.6" y1="42" x2="868.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="868.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁷</text>
+        <line x1="928.6" y1="42" x2="928.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="928.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁶</text>
+        <line x1="988.6" y1="42" x2="988.6" y2="50" stroke="#8a93a8" stroke-width="1"/>
+        <text x="988.6" y="35" font-size="12" fill="#3a4656" text-anchor="middle">10⁵</text>
+        <line x1="20" y1="46" x2="1000" y2="46" stroke="#3a4656" stroke-width="1.4"/>
         <polygon points="14,46 26,41 26,51" fill="#3a4656"/>
         <rect x="60.0" y="60" width="60.0" height="105" fill="#7B4FA6" opacity="0.07"/>
         <text x="90.0" y="118" font-size="13" font-weight="800" fill="#7B4FA6" text-anchor="middle">Rayons γ</text>
@@ -590,19 +588,19 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
         <rect x="414.2" y="60" width="185.8" height="105" fill="#E8783A" opacity="0.07"/>
         <text x="507.1" y="118" font-size="13" font-weight="800" fill="#E8783A" text-anchor="middle">IR</text>
         <text x="507.1" y="145" font-size="20" text-anchor="middle">🌡️</text>
-        <rect x="600.0" y="60" width="120.0" height="105" fill="#2D5F8A" opacity="0.07"/>
-        <text x="660.0" y="118" font-size="13" font-weight="800" fill="#2D5F8A" text-anchor="middle">Micro-ondes</text>
-        <text x="660.0" y="145" font-size="20" text-anchor="middle">📶</text>
-        <rect x="720.0" y="60" width="240.0" height="105" fill="#3A8A6E" opacity="0.07"/>
-        <text x="840.0" y="118" font-size="13" font-weight="800" fill="#3A8A6E" text-anchor="middle">Ondes radio</text>
-        <text x="840.0" y="145" font-size="20" text-anchor="middle">📻</text>
+        <rect x="600.0" y="60" width="180.0" height="105" fill="#2D5F8A" opacity="0.07"/>
+        <text x="690.0" y="118" font-size="13" font-weight="800" fill="#2D5F8A" text-anchor="middle">Micro-ondes</text>
+        <text x="690.0" y="145" font-size="20" text-anchor="middle">📶</text>
+        <rect x="780.0" y="60" width="180.0" height="105" fill="#3A8A6E" opacity="0.07"/>
+        <text x="870.0" y="118" font-size="13" font-weight="800" fill="#3A8A6E" text-anchor="middle">Ondes radio</text>
+        <text x="870.0" y="145" font-size="20" text-anchor="middle">📻</text>
         <line x1="60.0" y1="60" x2="60.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="120.0" y1="60" x2="120.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="300.0" y1="60" x2="300.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="396.1" y1="60" x2="396.1" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="414.2" y1="60" x2="414.2" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="600.0" y1="60" x2="600.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
-        <line x1="720.0" y1="60" x2="720.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
+        <line x1="780.0" y1="60" x2="780.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="960.0" y1="60" x2="960.0" y2="173" stroke="#c7cfda" stroke-width="1"/>
         <line x1="50" y1="165" x2="990" y2="165" stroke="#C0392B" stroke-width="2"/>
         <polygon points="996,165 982,159 982,171" fill="#C0392B"/>
@@ -656,13 +654,14 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
       <p style="font-size:.87rem;line-height:1.6">Un corps porté à haute température émet de la lumière : c'est l'<strong>incandescence</strong>. Plus la
       température est élevée, plus le spectre est riche vers les courtes longueurs d'onde (le corps devient
       « blanc chaud »).</p>
-      <ul><li>Le Soleil et les étoles</li><li>Le filament d'une ampoule à incandescence</li><li>La lave, les braises</li></ul>
+      <ul><li>Le Soleil et les étoiles</li><li>Le filament d'une ampoule à incandescence</li><li>La lave, les braises</li></ul>
     </div>
     <div class="card">
       <div class="card-title"><span class="icon">❄️</span>Source froide</div>
       <p style="font-size:.87rem;line-height:1.6">Une source froide émet de la lumière sans élévation de température importante, par exemple lors d'une
       décharge électrique dans un gaz (<strong>luminescence</strong>).</p>
       <ul><li>Lampes à vapeur de mercure ou de sodium (éclairage public)</li><li>Tubes néon, LED</li><li>Aurores polaires, vers luisants (bioluminescence)</li></ul>
+      <p style="font-size:.84rem;line-height:1.6">Seuls les gaz sous faible pression donnent un spectre de raies : le spectre d'une LED ou d'un ver luisant est formé d'une ou plusieurs bandes.</p>
     </div>
   </div>
 
@@ -719,9 +718,9 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
     </div>
   </div>
 
-  <div class="attention" style="margin-top:-4px">📎 Chaque longueur d'onde est déviée d'un angle différent par l'élément dispersif : le violet (courte longueur
+  <div class="attention" style="margin-top:-4px">📎 Chaque longueur d'onde est déviée d'un angle différent par l'élément dispersif. Avec un prisme, le violet (courte longueur
   d'onde) est le plus dévié, le rouge (grande longueur d'onde) l'est le moins. C'est cette dispersion angulaire qui
-  étale la lumière en un spectre — le même principe que celui étudié avec le prisme en classe de seconde.</div>
+  étale la lumière en un spectre — le même principe que celui étudié en classe de seconde. Avec un réseau, l'ordre est inversé : le rouge est le plus dévié.</div>
 
   <div class="grid-2">
     <div class="card">
@@ -1118,7 +1117,7 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
     <div style="position:relative">
       <div class="spectrum-bar-track" id="specTrack"><div class="spectrum-cursor" id="specCursor"></div></div>
     </div>
-    <div class="spectrum-bar-scale"><span>380 nm</span><span>500 nm</span><span>600 nm</span><span>700 nm</span><span>780 nm</span></div>
+    <div class="spectrum-bar-scale" style="position:relative;display:block;height:16px"><span style="position:absolute;left:0%;transform:translateX(-0%);white-space:nowrap">380 nm</span><span style="position:absolute;left:30%;transform:translateX(-50%);white-space:nowrap">500 nm</span><span style="position:absolute;left:55%;transform:translateX(-50%);white-space:nowrap">600 nm</span><span style="position:absolute;left:80%;transform:translateX(-50%);white-space:nowrap">700 nm</span><span style="position:absolute;left:100%;transform:translateX(-100%);white-space:nowrap">780 nm</span></div>
     <input type="range" class="spectrum-slider" id="specSlider" min="380" max="780" value="550" step="1" oninput="specUpdate()">
     <div class="spectrum-readout">
       <div>
@@ -1171,17 +1170,17 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
     déduites à partir de E = h × fréquence = h × c / longueur d'onde.</p>
     <div class="pc-row">
       <label>Longueur d'onde</label>
-      <input type="number" id="pcLambda" placeholder="ex : 589">
+      <input type="text" inputmode="text" id="pcLambda" placeholder="ex : 589">
       <span class="unit">nm</span>
     </div>
     <div class="pc-row">
       <label>Fréquence</label>
-      <input type="number" id="pcNu" placeholder="ex : 5,09×10¹⁴">
+      <input type="text" inputmode="text" id="pcNu" placeholder="ex : 5,09×10¹⁴">
       <span class="unit">Hz</span>
     </div>
     <div class="pc-row">
       <label>E (énergie)</label>
-      <input type="number" id="pcE" placeholder="ex : 2,10">
+      <input type="text" inputmode="text" id="pcE" placeholder="ex : 2,10">
       <span class="unit">eV</span>
     </div>
     <button class="pc-btn" onclick="pcCompute()">Calculer</button>
@@ -1240,12 +1239,12 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
     <div id="energySpecWrap" style="display:none">
       <div class="energy-domain-row">
         <span class="energy-domain-badge" id="domUV">UV (&lt; 400 nm)</span>
-        <span class="energy-domain-badge" id="domVis">Visible (400 – 700 nm)</span>
-        <span class="energy-domain-badge" id="domIR">IR (&gt; 700 nm)</span>
+        <span class="energy-domain-badge" id="domVis">Visible (400 – 800 nm)</span>
+        <span class="energy-domain-badge" id="domIR">IR (&gt; 800 nm)</span>
       </div>
       <div id="energySpecBarWrap" style="display:none">
         <div class="energy-spec-bar" id="energySpecBar"><div class="energy-spec-marker" id="energySpecMarker"></div></div>
-        <div class="energy-spec-scale"><span>400 nm</span><span>500 nm</span><span>600 nm</span><span>700 nm</span></div>
+        <div class="energy-spec-scale"><span>400 nm</span><span>500 nm</span><span>600 nm</span><span>700 nm</span><span>800 nm</span></div>
       </div>
       <div class="energy-spec-note" id="energySpecNote"></div>
     </div>
@@ -1262,7 +1261,7 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
     <div class="qi-expl">Le niveau final (E₃ = 4,10 eV) est supérieur au niveau initial (E₀ = 0 eV) : l'atome monte en énergie, il reçoit donc un photon. C'est une absorption.</div>
     <div class="activite-btn-row">
       <button class="btn-reveal" onclick="toggleReveal(this)">✅ Voir la correction</button>
-      <div class="reveal-body"><strong>Correction :</strong> lors d'une transition vers un niveau <strong>supérieur</strong> (ici de E₀ = 0 eV vers E₃ = 4,10 eV), l'atome reçoit de l'énergie : c'est une <strong>absorption</strong> d'un photon d'énergie E = ΔE = 4,10 eV, ce qui correspond à une longueur d'onde λ = hc/E ≈ 302 nm, dans le domaine <strong>ultraviolet</strong>.</div>
+      <div class="reveal-body"><strong>Correction :</strong> lors d'une transition vers un niveau <strong>supérieur</strong> (ici de E₀ = 0 eV vers E₃ = 4,10 eV), l'atome reçoit de l'énergie : c'est une <strong>absorption</strong> d'un photon d'énergie E = ΔE = 4,10 eV, ce qui correspond à une longueur d'onde λ = hc/E ≈ 303 nm, dans le domaine <strong>ultraviolet</strong>.</div>
       <button class="btn-restart" onclick="activiteReset(this)">🔄 Recommencer</button>
     </div>
   </div>
@@ -1336,8 +1335,8 @@ table.tex select{padding:5px 8px;border-radius:6px;border:1.5px solid var(--gris
 
       <button type="button" class="btn-correction" onclick="toggleCorrection(this)">▶ Voir la correction</button>
       <div class="correction-box">
-        <p><strong>1.</strong> ΔE = 6,63×10⁻³⁴ × 3,00×10⁸ / (569×10⁻⁹) = 3,50×10⁻¹⁹ J, soit 2,19 eV.</p>
-        <p><strong>2 et 3.</strong> La transition cherchée relie les deux niveaux du diagramme dont l'écart vaut environ 2,19 eV. L'atome descend de l'un à l'autre, puisqu'il s'agit d'une émission. Le simulateur doit alors afficher une longueur d'onde proche de 569 nm.</p>
+        <p><strong>1.</strong> ΔE = 6,63×10⁻³⁴ × 3,00×10⁸ / (569×10⁻⁹) = 3,50×10⁻¹⁹ J, soit environ 2,18 eV.</p>
+        <p><strong>2 et 3.</strong> La transition cherchée relie les deux niveaux du diagramme dont l'écart vaut environ 2,18 eV. L'atome descend de l'un à l'autre, puisqu'il s'agit d'une émission. Le simulateur doit alors afficher une longueur d'onde proche de 569 nm.</p>
       </div>
     </div>
 
@@ -1458,7 +1457,7 @@ for n in range(1, 7):
     <div class="exo-tabs-nav">
       <button type="button" class="exo-tab-btn active" onclick="showExoItem(this,'exo-sources-1')">Exercice 1 – Vrai ou faux <span class="exo-tab-stars">★☆☆</span></button>
       <button type="button" class="exo-tab-btn" onclick="showExoItem(this,'exo-sources-2')">Exercice 2 – Source chaude ou froide <span class="exo-tab-stars">★☆☆</span></button>
-      <button type="button" class="exo-tab-btn" onclick="showExoItem(this,'exo-sources-3')">Exercice 3 – Fréquence d'une onde radio <span class="exo-tab-stars">★★☆</span></button>
+      <button type="button" class="exo-tab-btn" onclick="showExoItem(this,'exo-sources-3')">Exercice 3 – Longueur d'onde d'une onde radio <span class="exo-tab-stars">★★☆</span></button>
       <button type="button" class="exo-tab-btn" onclick="showExoItem(this,'exo-sources-4')">Exercice 4 – Spectre d'une étoile lointaine <span class="exo-tab-stars">★★☆</span></button>
       <button type="button" class="exo-tab-btn" onclick="showExoItem(this,'exo-sources-5')">Exercice 5 – Domaines spectraux <span class="exo-tab-stars">★★★</span></button>
     </div>
@@ -1497,7 +1496,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-sources-3">
     <div class="exo-box">
-      <h5>Exercice 3 – Fréquence d'une onde radio</h5>
+      <h5>Exercice 3 – Longueur d'onde d'une onde radio</h5>
       <p style="font-size:.87rem;margin-bottom:10px">Une station de radio FM émet à la fréquence ν = 100 MHz. Calculer la longueur d'onde λ correspondante dans
       le vide, en mètre (arrondi au dixième).</p>
       <div class="escape-input-row" style="justify-content:flex-start">
@@ -1534,9 +1533,9 @@ for n in range(1, 7):
             <td><select data-row="1"><option value="?">—</option><option value="radio">Ondes radio</option><option value="micro">Micro-ondes</option><option value="ir">Infrarouge</option><option value="vis">Visible</option><option value="uv">UV</option><option value="x">Rayons X</option></select></td></tr>
           <tr><td>0,05 nm (radiographie médicale)</td>
             <td><select data-row="2"><option value="?">—</option><option value="radio">Ondes radio</option><option value="micro">Micro-ondes</option><option value="ir">Infrarouge</option><option value="vis">Visible</option><option value="uv">UV</option><option value="x">Rayons X</option></select></td></tr>
-          <tr><td>2 μm (télécommande)</td>
+          <tr><td>0,94 μm (télécommande)</td>
             <td><select data-row="3"><option value="?">—</option><option value="radio">Ondes radio</option><option value="micro">Micro-ondes</option><option value="ir">Infrarouge</option><option value="vis">Visible</option><option value="uv">UV</option><option value="x">Rayons X</option></select></td></tr>
-          <tr><td>20 nm (stérilisation UV-C)</td>
+          <tr><td>254 nm (stérilisation UV-C)</td>
             <td><select data-row="4"><option value="?">—</option><option value="radio">Ondes radio</option><option value="micro">Micro-ondes</option><option value="ir">Infrarouge</option><option value="vis">Visible</option><option value="uv">UV</option><option value="x">Rayons X</option></select></td></tr>
         </tbody>
       </table>
@@ -1567,7 +1566,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content active" id="exo-photon-1">
     <div class="exo-box">
-      <h5>Exercice 27 : Utiliser l'électronvolt</h5>
+      <h5>Exercice 1 – Utiliser l'électronvolt</h5>
       <p class="exo-q">Un photon émis par une source lumineuse a une énergie |ΔE| = 2,2 eV.</p>
 
       <p class="exo-q"><strong>a.</strong> Exprimer cette énergie en joule. <button type="button" class="btn-indice" onclick="toggleIndice('ind27a')">💡 Indice</button></p>
@@ -1591,7 +1590,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-2">
     <div class="exo-box">
-      <h5>Exercice 28 : Associer un photon à un rayonnement</h5>
+      <h5>Exercice 2 – Associer un photon à un rayonnement</h5>
 
       <p class="exo-q">Un rayonnement monochromatique rouge a une longueur d'onde dans le vide λ = 650 nm. Calculer l'énergie |ΔE|, en joule puis en électronvolt, du photon associé à ce rayonnement. <button type="button" class="btn-indice" onclick="toggleIndice('ind28a')">💡 Indice</button></p>
       <div class="indice-box" id="ind28a">Utilise |ΔE| = hc/λ, avec λ en mètre : 650 nm = 650×10⁻⁹ m. Pour passer en électronvolt, divise par 1,60×10⁻¹⁹.</div>
@@ -1619,7 +1618,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-4">
     <div class="exo-box">
-      <h5>Exercice 38 : Longueurs d'onde dans le spectre de l'hydrogène</h5>
+      <h5>Exercice 4 – Longueurs d'onde dans le spectre de l'hydrogène</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -1627,7 +1626,7 @@ for n in range(1, 7):
           <img class="exo-img" src="ex38.jpg" style="width:200px" alt="Lampe à vapeur d'hydrogène allumée, émettant une lumière rose.">
         </div>
         <div class="exo-split-txt">
-      <p class="exo-q">Les différents niveaux d'énergie de l'atome d'hydrogène permettent d'expliquer notamment la couleur de la lumière émise par une lampe à vapeur d'hydrogène. Ces niveaux d'énergie sont représentés sur le diagramme de l'exercice 52 ; ils sont donnés par E<sub>n</sub> = −13,6 / n² (en eV).</p>
+      <p class="exo-q">Les différents niveaux d'énergie de l'atome d'hydrogène permettent d'expliquer notamment la couleur de la lumière émise par une lampe à vapeur d'hydrogène. Ces niveaux d'énergie sont représentés sur le diagramme de l'exercice 11 ; ils sont donnés par E<sub>n</sub> = −13,6 / n² (en eV).</p>
           <p class="exo-q"><strong>1.</strong> Déterminer les longueurs d'onde dans le vide des rayonnements d'énergies maximale et minimale de la série de Balmer (retour de l'atome d'hydrogène au niveau d'énergie n = 2). <button type="button" class="btn-indice" onclick="toggleIndice('ind38a')">💡 Indice</button></p>
           <div class="indice-box" id="ind38a">L'atome finit toujours sur n = 2. L'énergie est maximale quand il part de plus haut possible (niveau d'ionisation, 0 eV), et minimale quand il part du niveau juste au-dessus (n = 3). Utilise ensuite λ = hc/E.</div>
           <p class="exo-q"><strong>2.</strong> Recopier le diagramme et représenter les transitions quantiques correspondantes. À quel domaine spectral appartiennent-elles ? <button type="button" class="btn-indice" onclick="toggleIndice('ind38b')">💡 Indice</button></p>
@@ -1662,7 +1661,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-5">
     <div class="exo-box">
-      <h5>Exercice 46 : Laser médical</h5>
+      <h5>Exercice 5 – Laser médical</h5>
       <p class="exo-q">En chirurgie, l'ablation des tumeurs peut être réalisée avec un laser à dioxyde de carbone de longueur d'onde dans le vide λ = 10,6 µm.</p>
 
       <p class="exo-q"><strong>a.</strong> Indiquer à quel domaine spectral appartient le rayonnement émis par le laser à dioxyde de carbone. <button type="button" class="btn-indice" onclick="toggleIndice('ind46a')">💡 Indice</button></p>
@@ -1690,7 +1689,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-6">
     <div class="exo-box">
-      <h5>Exercice : La nébuleuse d'Orion (M42)</h5>
+      <h5>Exercice 6 – La nébuleuse d'Orion (M42)</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -1738,7 +1737,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-7">
     <div class="exo-box">
-      <h5>Exercice : La découverte de l'hélium</h5>
+      <h5>Exercice 7 – La découverte de l'hélium</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -1802,7 +1801,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-9">
     <div class="exo-box">
-      <h5>Exercice 41 : Vrai ou faux ?</h5>
+      <h5>Exercice 9 – Vrai ou faux ?</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -1838,7 +1837,7 @@ for n in range(1, 7):
     <!-- ===== MODÈLE à copier pour ajouter un exercice ===== -->
     <div class="exo-item-content" id="exo-photon-10">
     <div class="exo-box">
-      <h5>Exercice 43 : Lampes à vapeur de sodium</h5>
+      <h5>Exercice 10 – Lampes à vapeur de sodium</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -1892,7 +1891,7 @@ for n in range(1, 7):
 
     <div class="exo-item-content" id="exo-photon-11">
     <div class="exo-box">
-      <h5>Exercice 52 : Modèle de Bohr</h5>
+      <h5>Exercice 11 – Modèle de Bohr</h5>
 
       <div class="exo-split">
         <div class="exo-split-img">
@@ -2083,7 +2082,7 @@ for n in range(1, 7):
       </div>
       <div class="gloss-item" data-term="etat excite">
         <dt>État excité</dt>
-        <dd>État d'énergie supérieure à l'état fondamental ; instable, l'atome y retourne spontanément vers un
+        <dd>État d'énergie supérieure à l'état fondamental ; instable, l'atome retourne spontanément vers un
         niveau inférieur.</dd>
       </div>
       <div class="gloss-item" data-term="atome ionise ion ionisation">
@@ -2296,12 +2295,12 @@ function wavelengthToRGB(nm){
   else if(nm>=490 && nm<510){ r=0; g=1; b=-(nm-510)/(510-490); }
   else if(nm>=510 && nm<580){ r=(nm-510)/(580-510); g=1; b=0; }
   else if(nm>=580 && nm<645){ r=1; g=-(nm-645)/(645-580); b=0; }
-  else if(nm>=645 && nm<=780){ r=1; g=0; b=0; }
+  else if(nm>=645 && nm<=800){ r=1; g=0; b=0; }
   else { r=0; g=0; b=0; }
   var factor;
   if(nm>=380 && nm<420){ factor=0.3+0.7*(nm-380)/(420-380); }
   else if(nm>=420 && nm<701){ factor=1; }
-  else if(nm>=701 && nm<=780){ factor=0.3+0.7*(780-nm)/(780-700); }
+  else if(nm>=701 && nm<=800){ factor=0.3+0.7*(800-nm)/(800-700); }
   else { factor=0; }
   function adj(c){ return Math.round(255*Math.pow(c*factor,0.8)); }
   return 'rgb('+adj(r)+','+adj(g)+','+adj(b)+')';
@@ -2347,14 +2346,29 @@ function sunDemoToggle(){
 }
 
 /* ═══ Calculatrice photon ═══ */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function pcCompute(){
   var lIn = document.getElementById('pcLambda');
   var nIn = document.getElementById('pcNu');
   var eIn = document.getElementById('pcE');
   var fb = document.getElementById('pcFeedback');
-  var lambda_nm = parseFloat(lIn.value.replace(',','.'));
-  var nu = parseFloat(nIn.value.replace(',','.'));
-  var e_ev = parseFloat(eIn.value.replace(',','.'));
+  var lambda_nm = lireNombre(lIn.value);
+  var nu = lireNombre(nIn.value);
+  var e_ev = lireNombre(eIn.value);
   var filled = [!isNaN(lambda_nm), !isNaN(nu), !isNaN(e_ev)].filter(Boolean).length;
   if(filled !== 1){
     fb.className = 'exo-fb ko';
@@ -2432,7 +2446,7 @@ function updateEnergySpectrum(lambda_nm, absorption){
     domUV.classList.add('active');
     barWrap.style.display = 'none';
     note.innerHTML = '📡 Ce photon d\'<strong>'+type+'</strong>, à '+lambda_nm.toFixed(0)+' nm, appartient au domaine <strong>ultraviolet</strong> : invisible à l\'œil, mais détectable par un capteur adapté.';
-  } else if(lambda_nm > 700){
+  } else if(lambda_nm > 800){
     domIR.classList.add('active');
     barWrap.style.display = 'none';
     note.innerHTML = '📡 Ce photon d\'<strong>'+type+'</strong>, à '+lambda_nm.toFixed(0)+' nm, appartient au domaine <strong>infrarouge</strong> : invisible à l\'œil, mais détectable par un capteur adapté.';
@@ -2440,7 +2454,7 @@ function updateEnergySpectrum(lambda_nm, absorption){
     domVis.classList.add('active');
     barWrap.style.display = '';
     bar.className = 'energy-spec-bar ' + (absorption ? 'absorption' : 'emission');
-    var pct = (lambda_nm-400)/300*100;
+    var pct = (lambda_nm-400)/400*100;
     marker.style.left = pct+'%';
     if(absorption){
       marker.style.background = '#0a0a0a';
@@ -2489,7 +2503,7 @@ document.getElementById('eNivFin').value = '1';
 var QCM_SOURCES = [
   {q:'Une source chaude émet toujours un spectre de raies.', rep:false},
   {q:'La fréquence d\'une radiation ne dépend pas du milieu de propagation, contrairement à sa longueur d\'onde.', rep:true},
-  {q:'Le spectre du Soleil est un spectre continu.', rep:true},
+  {q:'Le spectre du Soleil est un spectre continu présentant des raies d\'absorption.', rep:true},
   {q:'Deux éléments chimiques différents peuvent avoir exactement le même spectre de raies.', rep:false}
 ];
 function buildQcm(containerId, data){
@@ -2506,11 +2520,14 @@ function buildQcm(containerId, data){
 function checkQcm(containerId, data, fbId){
   var score = 0;
   var answered = 0;
+  var blocs = [];
   data.forEach(function(item,idx){
     var sel = document.querySelector('input[name="qcm-'+containerId+'-'+idx+'"]:checked');
     if(sel){
       answered++;
-      if((sel.value === 'true') === item.rep) score++;
+      var juste = (sel.value === 'true') === item.rep;
+      if(juste) score++;
+      blocs.push([sel.closest('div'), juste]);
     }
   });
   var fb = document.getElementById(fbId);
@@ -2519,6 +2536,7 @@ function checkQcm(containerId, data, fbId){
     fb.textContent = '⚠ Réponds à toutes les affirmations avant de vérifier.';
     return;
   }
+  blocs.forEach(function(b){ b[0].style.borderColor = b[1] ? 'var(--vert)' : 'var(--rouge)'; b[0].style.background = b[1] ? 'var(--vert-clair)' : 'var(--rouge-clair)'; });
   fb.className = score === data.length ? 'exo-fb ok' : 'exo-fb ko';
   fb.textContent = (score === data.length ? '✓ ' : '') + 'Score : '+score+'/'+data.length + (score===data.length ? ' — Bravo !' : ' — Revois les affirmations en rouge dans ton cours.');
 }
