@@ -530,6 +530,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
 .vdw-legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
 .vdw-legend-line{width:16px;height:3px;border-radius:2px;display:inline-block;flex:none}
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -603,14 +604,15 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
 
   <div class="cap-panel" id="capPanel">
     <p><strong>Capacités exigibles (B.O.) :</strong></p>
-    <p>— Décrire l'interaction de Van der Waals et la liaison hydrogène ; identifier les entités concernées.</p>
-    <p>— Relier les propriétés macroscopiques d'un solide (cohésion, température de fusion, solubilité) aux interactions microscopiques qui s'exercent entre les entités qui le constituent.</p>
-    <p>— Utiliser la loi de Coulomb pour interpréter la cohésion d'un solide ionique.</p>
-    <p>— Décrire, à l'échelle microscopique, les étapes de la dissolution d'une espèce ionique ou moléculaire (dissociation, solvatation, dispersion).</p>
-    <p>— Écrire l'équation de la réaction associée à la dissolution d'un solide ionique dans l'eau.</p>
-    <p>— Relier la polarité d'un solvant à sa capacité à dissoudre une espèce ionique ou moléculaire donnée.</p>
-    <p>— Interpréter le rôle d'une espèce amphiphile (tensioactif) lors de la formation d'une micelle.</p>
-    <p>— Mettre en œuvre un protocole d'extraction liquide-liquide, en tenant compte de règles de sécurité et de critères de choix du solvant extracteur.</p>
+    <p>— Expliquer la cohésion au sein de composés solides ioniques et moléculaires par l'analyse des interactions entre entités.</p>
+    <p>— Expliquer la capacité de l'eau à dissocier une espèce ionique et à solvater les ions.</p>
+    <p>— Modéliser, au niveau macroscopique, la dissolution d'un composé ionique dans l'eau par une équation de réaction, en utilisant les notations (s) et (aq).</p>
+    <p>— Calculer la concentration des ions dans la solution obtenue.</p>
+    <p>— Expliquer ou prévoir la solubilité d'une espèce chimique dans un solvant par l'analyse des interactions entre les entités.</p>
+    <p>— Comparer la solubilité d'une espèce solide dans différents solvants (purs ou en mélange).</p>
+    <p>— Interpréter un protocole d'extraction liquide-liquide à partir des valeurs de solubilités de l'espèce chimique dans les deux solvants.</p>
+    <p>— Choisir un solvant et mettre en œuvre un protocole d'extraction liquide-liquide d'un soluté moléculaire.</p>
+    <p>— Expliquer le caractère amphiphile et les propriétés lavantes d'un savon à partir de la formule semi-développée de ses entités. Citer des applications usuelles de tensioactifs.</p>
   </div>
 
   <div class="tabs">
@@ -697,17 +699,17 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
             <input type="range" class="coul-range" id="coulQ2" min="-3" max="3" step="1" value="-1">
           </div>
           <div class="coul-ctrl-group">
-            <div class="coul-ctrl-top"><label>Distance r</label><span class="coul-ctrl-val" id="coulRval">283 pm</span></div>
-            <input type="range" class="coul-range" id="coulR" min="80" max="400" step="1" value="283">
+            <div class="coul-ctrl-top"><label>Distance r</label><span class="coul-ctrl-val" id="coulRval">278 pm</span></div>
+            <input type="range" class="coul-range" id="coulR" min="80" max="400" step="1" value="278">
           </div>
           <div class="coul-ctrl-top" style="margin-bottom:8px"><label style="font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--texte-leger)">Exemples de paires d'ions</label></div>
           <div class="coul-picker" id="coulPicker">
-            <button class="coul-preset active" data-q1="1" data-q2="-1" data-r="283" data-radius1="97" data-radius2="181" data-label1="Na⁺" data-label2="Cl⁻">Na⁺ / Cl⁻</button>
-            <button class="coul-preset" data-q1="1" data-q2="-1" data-r="201" data-radius1="76" data-radius2="133" data-label1="Li⁺" data-label2="F⁻">Li⁺ / F⁻</button>
-            <button class="coul-preset" data-q1="2" data-q2="-2" data-r="205" data-radius1="72" data-radius2="140" data-label1="Mg²⁺" data-label2="O²⁻">Mg²⁺ / O²⁻</button>
-            <button class="coul-preset" data-q1="2" data-q2="-1" data-r="274" data-radius1="100" data-radius2="181" data-label1="Ca²⁺" data-label2="Cl⁻">Ca²⁺ / Cl⁻</button>
+            <button class="coul-preset active" data-q1="1" data-q2="-1" data-r="278" data-radius1="97" data-radius2="181" data-label1="Na⁺" data-label2="Cl⁻">Na⁺ / Cl⁻</button>
+            <button class="coul-preset" data-q1="1" data-q2="-1" data-r="209" data-radius1="76" data-radius2="133" data-label1="Li⁺" data-label2="F⁻">Li⁺ / F⁻</button>
+            <button class="coul-preset" data-q1="2" data-q2="-2" data-r="212" data-radius1="72" data-radius2="140" data-label1="Mg²⁺" data-label2="O²⁻">Mg²⁺ / O²⁻</button>
+            <button class="coul-preset" data-q1="2" data-q2="-1" data-r="281" data-radius1="100" data-radius2="181" data-label1="Ca²⁺" data-label2="Cl⁻">Ca²⁺ / Cl⁻</button>
             <button class="coul-preset" data-q1="1" data-q2="1" data-r="283" data-radius1="97" data-radius2="97" data-label1="Na⁺" data-label2="Na⁺">Na⁺ / Na⁺</button>
-            <button class="coul-preset" data-q1="-1" data-q2="-1" data-r="180" data-radius1="181" data-radius2="181" data-label1="Cl⁻" data-label2="Cl⁻">Cl⁻ / Cl⁻</button>
+            <button class="coul-preset" data-q1="-1" data-q2="-1" data-r="362" data-radius1="181" data-radius2="181" data-label1="Cl⁻" data-label2="Cl⁻">Cl⁻ / Cl⁻</button>
           </div>
           <p style="font-size:.72rem;color:var(--texte-leger);margin-top:8px;font-style:italic" id="coulRadiusNote">Rayons ioniques réels affichés à l'échelle pour cette paire.</p>
         </div>
@@ -763,7 +765,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
     <div class="card">
       <div class="card-title"><span class="icon" style="background:var(--bleu-clair)">ℹ️</span>Définition</div>
       <div class="grid-2" style="align-items:center">
-        <p style="font-size:.9rem;line-height:1.7;margin:0">L'interaction de van der Waals est une interaction électrostatique <strong>attractive</strong> entre charges partielles +δ et −δ portées par des <strong>molécules voisines</strong>, qu'elles soient polaires ou apolaires (voir sous-onglet <strong>② Polarité</strong> pour la notion de moment dipolaire). Deux origines sont possibles pour ces charges partielles.</p>
+        <p style="font-size:.9rem;line-height:1.7;margin:0">L'interaction de van der Waals est une interaction électrostatique <strong>attractive</strong> entre charges partielles +δ et −δ portées par des <strong>molécules voisines</strong>, qu'elles soient polaires ou apolaires (voir la <strong>séquence 10</strong> pour la notion de moment dipolaire). Deux origines sont possibles pour ces charges partielles.</p>
         <div style="text-align:center">
           <img src="wdv.png" alt="Nuage électronique moyen (a) et dipôle instantané induit (b) au sein d'une molécule apolaire" style="max-width:200px;width:100%;border-radius:10px;border:1.5px solid var(--gris-bord)">
         </div>
@@ -873,6 +875,14 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
       <p style="font-size:.9rem;line-height:1.7">La dissolution d'un solide ionique se représente par une équation de réaction : à gauche, le solide (s) ; à droite, les ions formés en solution aqueuse (aq), avec les coefficients stœchiométriques imposés par l'électroneutralité et la formule du solide.</p>
       <div class="formula">NaCl (s) → Na⁺ (aq) + Cl⁻ (aq)</div>
       <div class="attention-box"><strong>⚠️ À retenir :</strong> les solides ioniques ne se dissolvent pas dans un solvant apolaire : sans molécules de solvant polaires pour solvater les ions, l'interaction électrostatique qui les maintient ensemble dans le cristal n'est pas compensée, la dissociation n'a pas lieu.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:var(--bleu-clair)">🧮</span>Concentration des ions en solution</div>
+      <p style="font-size:.9rem;line-height:1.7">On note C = n/V la concentration en soluté apporté (n : quantité de matière de solide dissous ; V : volume de solution). Si la dissolution est totale, la concentration de chaque ion se déduit des coefficients de l'équation de dissolution.</p>
+      <div class="formula">CaCl₂ (s) → Ca²⁺ (aq) + 2 Cl⁻ (aq)
+        <div class="legend">[Ca²⁺] = C &nbsp; et &nbsp; [Cl⁻] = 2C</div></div>
+      <div class="exemple-box"><strong>Exemple :</strong> pour C = 0,10 mol·L⁻¹, [Ca²⁺] = 0,10 mol·L⁻¹ et [Cl⁻] = 0,20 mol·L⁻¹.</div>
     </div>
 
     </div>
@@ -1290,7 +1300,7 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
 
     <div class="exo-box">
       <h5>Exercice 5 — Solubilité du diazote</h5>
-      <div class="exo-enonce">Le diazote N₂ est une molécule apolaire, peu soluble dans l'eau (c'est ce qui permet aux poissons de respirer l'azote dissous, mais en faible quantité).</div>
+      <div class="exo-enonce">Le diazote N₂ est une molécule apolaire, peu soluble dans l'eau.</div>
       <div class="qi-box"><div class="qi-q">Le diazote est-il plus soluble dans l'eau ou dans le cyclohexane ?</div>
         <div class="qcm-opts">
           <div class="qcm-opt" onclick="qcmCheck(this,false)">Dans l'eau, car c'est le solvant universel</div>
@@ -1302,7 +1312,16 @@ table.lp-en td{padding:8px;border:1px solid var(--gris-bord);font-family:'DM Mon
     </div>
 
     <div class="exo-box">
-      <h5>Exercice 6 — Extraction à l'éthoxyéthane</h5>
+      <h5>Exercice 6 — Concentration des ions chlorure</h5>
+      <div class="exo-enonce">On dissout totalement une masse m = 2,22 g de chlorure de calcium CaCl₂ (M = 111 g·mol⁻¹) dans l'eau pour obtenir V = 200 mL de solution. Calculer la concentration en ions chlorure [Cl⁻].</div>
+      <label style="font-size:.82rem">[Cl⁻] = </label>
+      <input type="text" id="exI6c" class="blank-in" placeholder="en mol·L⁻¹"> mol·L⁻¹
+      <div class="exo-btn-row"><button class="exo-btn" onclick="checkFCR('exI6c',0.200,0.03,'exI6cfb','C = m/(M×V) puis [Cl⁻] = 2C','C = 2,22/(111×0,200) = 0,100 mol·L⁻¹ ; [Cl⁻] = 2×0,100','[Cl⁻] = 0,200 mol·L⁻¹')">Vérifier</button></div>
+      <div class="exo-fb" id="exI6cfb"></div>
+    </div>
+
+    <div class="exo-box">
+      <h5>Exercice 7 — Extraction à l'éthoxyéthane</h5>
       <div class="exo-enonce">On extrait le diiode d'une solution aqueuse à l'aide d'éthoxyéthane (masse volumique 0,71 kg·L⁻¹), non miscible avec l'eau (masse volumique 1,0 kg·L⁻¹).</div>
       <div class="qi-box"><div class="qi-q">Après agitation et décantation, quelle phase se trouve au-dessus dans l'ampoule à décanter ?</div>
         <div class="qcm-opts">
@@ -1773,14 +1792,28 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
        + '<span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
 function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(inputId).value);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1795,7 +1828,7 @@ function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
 /* ===== Applications en 3 étapes : Formule (QCM) → Calcul (expression) → Résultat ===== */
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -1831,8 +1864,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
