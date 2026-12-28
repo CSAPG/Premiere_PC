@@ -132,6 +132,7 @@ select.calc-select{padding:9px 14px;border:1.5px solid var(--gris-bord);border-r
 .exo-box{background:var(--gris-fond);border:1.5px solid var(--gris-bord);border-radius:10px;padding:16px 18px;margin-bottom:16px}
 .exo-box h5{font-family:'Outfit',sans-serif;color:var(--orange);font-size:.92rem;margin-bottom:8px}
 .exo-enonce{background:#fff;border-radius:8px;padding:12px 16px;font-size:.88rem;line-height:1.6;margin-bottom:12px;border:1px solid var(--gris-bord)}
+.exo-btn-secondary{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu);padding:7px 14px;border-radius:7px;font-weight:700;font-size:.8rem;cursor:pointer;margin-top:6px}
 .exo-btn{background:var(--bleu);color:#fff;border:none;padding:8px 16px;border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer;margin-top:6px}
 .exo-btn:hover{background:#1e4466}
 .exo-btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -302,11 +303,11 @@ select.calc-select{padding:9px 14px;border:1.5px solid var(--gris-bord);border-r
       <table class="couples">
         <tr><th>Grandeur</th><th>Gazole</th><th>Essence</th><th>Ester méthylique</th><th>Éthanol</th></tr>
         <tr><td>Pouvoir calorifique (en MJ·kg⁻¹)</td><td>42,8 à 43,4</td><td>42,5 à 43,2</td><td>36,8 à 37,4</td><td>26,8</td></tr>
-        <tr><td>Masse volumique (en kg·L⁻¹)</td><td>0,75</td><td>0,84</td><td>0,89</td><td>0,79</td></tr>
+        <tr><td>Masse volumique (en kg·L⁻¹)</td><td>0,84</td><td>0,75</td><td>0,89</td><td>0,79</td></tr>
         <tr><td>Teneur en carbone (en % massique)</td><td>86,1 à 87,5</td><td>85 à 86,4</td><td>73,3 à 76,5</td><td>52,2</td></tr>
       </table>
       <p style="font-size:.78rem;color:var(--texte-leger);font-style:italic;text-align:right;margin-top:4px">Étude réalisée par Écobilan pour l'ADEME, 2019.</p>
-      <p style="font-size:.88rem;line-height:1.65;margin-top:10px">On remarque que les biocarburants (ester méthylique, éthanol) présentent un pouvoir calorifique et une teneur en carbone plus faibles que les combustibles fossiles : ils libèrent un peu moins d'énergie par kilogramme, mais rejettent aussi moins de dioxyde de carbone lors de leur combustion.</p>
+      <p style="font-size:.88rem;line-height:1.65;margin-top:10px">On remarque que les biocarburants (ester méthylique, éthanol) présentent un pouvoir calorifique et une teneur en carbone plus faibles que les combustibles fossiles : ils libèrent un peu moins d'énergie par kilogramme, mais rejettent aussi un peu moins de dioxyde de carbone par kilogramme brûlé. Leur principal intérêt est l'origine de ce carbone : le CO₂ rejeté a été absorbé récemment par les végétaux lors de leur croissance, alors que celui des combustibles fossiles s'ajoute à l'atmosphère.</p>
     </div>
 
     <div class="section-title"><span class="icon">✏️</span>3. Équation de la réaction de combustion</div>
@@ -364,7 +365,7 @@ select.calc-select{padding:9px 14px;border:1.5px solid var(--gris-bord);border-r
           <div class="legend">Q en J ; m en kg (masse de combustible) ; PC en J·kg⁻¹, <strong>PC &gt; 0</strong> (défini par rapport au système chauffé)</div>
         </div>
       </div>
-      <div class="formula" style="margin-top:4px">E<sub>comb</sub> = PC × M
+      <div class="formula" style="margin-top:4px">E<sub>comb</sub> = − PC × M
         <div class="legend">M : masse molaire du combustible (kg·mol⁻¹) — relation entre énergie molaire de combustion et pouvoir calorifique</div>
       </div>
       <div class="remarque-box"><strong>💡 Pourquoi ces signes différents ?</strong> E<sub>comb</sub> &lt; 0 car elle est définie par rapport au système chimique qui contient le combustible (il perd de l'énergie). PC &gt; 0 car il est défini par rapport au système que l'on chauffe (il reçoit de l'énergie).</div>
@@ -684,7 +685,7 @@ select.calc-select{padding:9px 14px;border:1.5px solid var(--gris-bord);border-r
         <h4>Conversion de l'énergie</h4>
         <ul class="ke-list">
           <li>Combustion exothermique : Q &lt; 0, E<sub>comb</sub> &lt; 0, PC &gt; 0</li>
-          <li>Q = n × E<sub>comb</sub> ; Q = −m × PC ; E<sub>comb</sub> = PC × M</li>
+          <li>Q = n × E<sub>comb</sub> ; Q = −m × PC ; E<sub>comb</sub> = − PC × M</li>
           <li>Énergie de liaison E<sub>ℓ</sub> : énergie pour rompre une mole de liaisons A–B en phase gazeuse</li>
           <li>ΔE = Σ E<sub>liaisons rompues</sub> − Σ E<sub>liaisons formées</sub></li>
         </ul>
@@ -803,14 +804,28 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
        + '<span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
 function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(inputId).value);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
