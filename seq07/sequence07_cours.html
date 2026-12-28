@@ -429,6 +429,7 @@ table.bilan-table td.formule{font-family:'DM Mono',monospace;text-align:center}
 .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:800px){.grid-3{grid-template-columns:1fr}}
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -724,7 +725,7 @@ table.bilan-table td.formule{font-family:'DM Mono',monospace;text-align:center}
         <div class="exemple-box" style="background:var(--bleu-clair);border-left-color:var(--bleu)"><strong>Champ vectoriel</strong> : défini par une direction, un sens et une norme en chaque point (ex. champ des vitesses, champ de gravitation, champ électrostatique).</div>
       </div>
       <div class="remarque-box" style="margin-top:10px"><strong>Cartographier</strong> un champ consiste à donner une représentation de ce champ en plusieurs points de l'espace, à l'aide de <strong>lignes de champ</strong> : elles sont tangentes en chaque point aux vecteurs champ associés, et orientées par une flèche dans le sens du champ.</div>
-      <div class="remarque-box"><strong>Champ uniforme :</strong> un champ est uniforme lorsque la grandeur qui le caractérise (norme et sens) reste constante en tout point de l'espace considéré.</div>
+      <div class="remarque-box"><strong>Champ uniforme :</strong> un champ est uniforme lorsque la grandeur qui le caractérise (direction, sens et norme) reste constante en tout point de l'espace considéré.</div>
       <div class="remarque-box" style="margin-top:10px">
         <strong>Exemple concret de champ scalaire — les cartes météo :</strong> les <strong>isobares</strong> (lignes noires numérotées en hPa, ex. 1015, 1020…) relient tous les points de <strong>même pression</strong>, exactement comme une carte d'altitude relie les points de même hauteur. Là où les isobares sont très <strong>resserrées</strong> (ex. autour d'une dépression profonde « D »), la pression varie très vite dans l'espace ; là où elles sont <strong>espacées</strong>, la pression varie lentement. On retrouve la même idée que pour les lignes de champ, mais ici la grandeur représentée (la pression) est un <strong>scalaire</strong> — il n'y a pas de vecteur ni de flèche, juste une valeur en chaque point.
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px">
@@ -758,7 +759,7 @@ table.bilan-table td.formule{font-family:'DM Mono',monospace;text-align:center}
           <ul style="padding-left:1.1rem;margin-top:6px">
             <li><strong>Près des pôles</strong> : lignes rapprochées ⇒ champ intense</li>
             <li><strong>Loin de l'aimant</strong> : lignes espacées ⇒ champ plus faible</li>
-            <li>Les flèches déjà présentes sur les lignes représentent le champ <span class="vec">E</span>, tangent à la ligne en chaque point</li>
+            <li>Les flèches déjà présentes sur les lignes représentent le champ magnétique <span class="vec">B</span>, tangent à la ligne en chaque point</li>
           </ul>
         </div>
       </div>
@@ -771,7 +772,7 @@ table.bilan-table td.formule{font-family:'DM Mono',monospace;text-align:center}
           <ul style="padding-left:1.1rem;margin-top:6px">
             <li>Entre les deux aimants, les lignes <strong>se rejoignent</strong> directement d'un pôle à l'autre</li>
             <li>Chaque aimant garde aussi ses propres boucles, tout autour</li>
-            <li>Les flèches sur les lignes représentent le champ <span class="vec">E</span>, toujours orienté de N vers S</li>
+            <li>Les flèches sur les lignes représentent le champ magnétique <span class="vec">B</span>, toujours orienté de N vers S</li>
           </ul>
         </div>
       </div>
@@ -784,7 +785,7 @@ table.bilan-table td.formule{font-family:'DM Mono',monospace;text-align:center}
           <ul style="padding-left:1.1rem;margin-top:6px">
             <li>Les lignes de champ <strong>ne se rejoignent jamais</strong> entre les deux aimants : chacune reste sur son propre aimant</li>
             <li>Les deux champs restent <strong>indépendants</strong>, sans jamais se connecter</li>
-            <li>Les flèches sur les lignes représentent le champ <span class="vec">E</span>, tangent à chaque ligne</li>
+            <li>Les flèches sur les lignes représentent le champ magnétique <span class="vec">B</span>, tangent à chaque ligne</li>
           </ul>
         </div>
       </div>
@@ -1291,7 +1292,7 @@ plt.show()</div>
           <div class="qcm-opt" onclick="qcmCheck(this,false)">Direction perpendiculaire à <span class="vec">E</span></div>
         </div>
         <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir l'explication complète</button>
-        <div class="reveal-body">La force subie est <span class="vec">F</span> = q'·<span class="vec">E</span> avec q' &gt; 0 : <span class="vec">F</span> a donc <strong>la même direction et le même sens</strong> que <span class="vec">E</span>. Direction : la droite passant par la particule étudiée et la particule source. Sens : de la particule source vers la particule étudiée.</div>
+        <div class="reveal-body">La force subie est <span class="vec">F</span> = q'·<span class="vec">E</span> avec q' &gt; 0 : <span class="vec">F</span> a donc <strong>la même direction et le même sens</strong> que <span class="vec">E</span>. Direction : la droite passant par la particule étudiée et la particule source. Sens : de la particule étudiée vers la particule source.</div>
       </div>
     </div>
 
@@ -1637,7 +1638,7 @@ plt.show()</div>
       <div class="gloss-item" data-term="champ vectoriel"><dt>Champ vectoriel</dt><dd>Champ décrit en chaque point par une direction, un sens et une norme (ex. champ de gravitation, champ électrostatique).</dd></div>
       <div class="gloss-item" data-term="cartographier"><dt>Cartographier</dt><dd>Donner une représentation d'un champ en plusieurs points de l'espace, par exemple à l'aide de lignes de champ.</dd></div>
       <div class="gloss-item" data-term="ligne de champ"><dt>Ligne de champ</dt><dd>Courbe tangente en chaque point au vecteur champ, orientée par une flèche dans son sens.</dd></div>
-      <div class="gloss-item" data-term="champ uniforme"><dt>Champ uniforme</dt><dd>Champ dont la norme et le sens sont identiques en tout point de l'espace considéré.</dd></div>
+      <div class="gloss-item" data-term="champ uniforme"><dt>Champ uniforme</dt><dd>Champ dont la direction, le sens et la norme sont identiques en tout point de l'espace considéré.</dd></div>
       <div class="gloss-item" data-term="champ de pesanteur g"><dt>Champ de pesanteur (g)</dt><dd>Champ de gravitation au voisinage d'une planète ; localement uniforme, vertical, dirigé vers le bas.</dd></div>
       <div class="gloss-item" data-term="champ electrostatique e"><dt>Champ électrostatique (E)</dt><dd>Champ vectoriel créé par une charge, tel que E = F/q ; fuyant si la charge source est positive, pointant si elle est négative.</dd></div>
       <div class="gloss-item" data-term="condensateur plan"><dt>Condensateur plan</dt><dd>Système de deux armatures parallèles entre lesquelles règne un champ électrostatique uniforme, E = U/d.</dd></div>
@@ -1773,14 +1774,28 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
        + '<span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
 function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(inputId).value);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1795,7 +1810,7 @@ function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
 /* ===== Applications en 3 étapes : Formule (QCM) → Calcul (expression) → Résultat ===== */
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -1831,8 +1846,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
