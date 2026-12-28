@@ -326,6 +326,7 @@ button.cap-toggle:hover{background:#1e4466}
 .chain-node.conv{background:var(--orange-clair);border-color:var(--orange);color:var(--orange)}
 .chain-arrow{font-size:1.2rem;color:var(--texte-leger)}
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -548,7 +549,7 @@ button.cap-toggle:hover{background:#1e4466}
 
       <div class="sim-box">
         <div class="card-title" style="margin-bottom:6px"><span class="icon" style="background:var(--orange-clair)">🎮</span>Animation — Force conservative vs non conservative : effet du trajet sur le travail</div>
-        <p style="font-size:.83rem;color:var(--texte-leger);margin-bottom:10px">A et B sont fixes. Déplace le système sur le trajet, fais varier la <strong>sinuosité</strong>, la <strong>distance AB</strong> ou le <strong>coefficient de frottement</strong> : observe que le travail du poids (conservative) ne dépend que du point de départ et d'arrivée, alors que le travail du frottement (non conservative) s'accumule au fil du chemin parcouru. <span style="opacity:.85">(valeur par défaut : m = 2,0 kg)</span></p>
+        <p style="font-size:.83rem;color:var(--texte-leger);margin-bottom:10px">A et B sont fixes. Déplace le système sur le trajet, fais varier la <strong>sinuosité</strong>, la <strong>distance AB</strong> ou l'<strong>intensité f de la force de frottement</strong> : observe que le travail du poids (conservative) ne dépend que du point de départ et d'arrivée, alors que le travail du frottement (non conservative) s'accumule au fil du chemin parcouru. <span style="opacity:.85">(valeur par défaut : m = 2,0 kg)</span></p>
         <div class="sim-layout">
           <div class="sim-canvas-wrap">
             <canvas id="consNonConsCanvas" width="300" height="280"></canvas>
@@ -572,7 +573,7 @@ button.cap-toggle:hover{background:#1e4466}
               <input type="range" id="cncSlider" min="0" max="100" step="1" value="0" oninput="cncSet(this.value)">
             </div>
             <div class="sim-ctrl">
-              <label style="margin-top:0">Coefficient de frottement f</label>
+              <label style="margin-top:0">Intensité f de la force de frottement</label>
               <input type="range" id="cncFSlider" min="2" max="12" step="1" value="6" oninput="cncSetF(this.value)">
               <div class="cnc-slider-val" id="cncFVal"></div>
             </div>
@@ -739,7 +740,7 @@ button.cap-toggle:hover{background:#1e4466}
         <div class="qnum">À FAIRE AVEC LA SIMULATION PhET</div>
         <div class="qtext">1. Piste sans frottement : lâche le skateur sans vitesse initiale. Que peux-tu dire de la barre « Énergie mécanique totale » au cours du mouvement ?<br>2. Active le frottement (piste rugueuse). Que devient l'énergie mécanique ? Vers quelle autre forme d'énergie est-elle convertie ?</div>
         <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">Voir la réponse attendue</button>
-        <div class="reveal-body">1. Sans frottement, la barre d'énergie mécanique totale reste à hauteur constante : seule sa répartition entre E<sub>C</sub> (bleu) et E<sub>P</sub> (bleu clair) change. 2. Avec frottement, l'énergie mécanique totale diminue progressivement : une partie est convertie en énergie thermique (barre rouge), dissipée par les frottements.</div>
+        <div class="reveal-body">1. Sans frottement, la barre d'énergie mécanique totale reste à hauteur constante : seule sa répartition entre E<sub>C</sub> et E<sub>P</sub> change. 2. Avec frottement, l'énergie mécanique totale diminue progressivement : une partie est convertie en énergie thermique, dissipée par les frottements.</div>
       </div>
 
       <div class="exo-box" id="fcrEm1-box">
@@ -754,15 +755,15 @@ button.cap-toggle:hover{background:#1e4466}
           </div>
         </div>
         <div class="fcr-step" id="fcrEm1-calc-step">
-          <label class="fcr-label">2. Calcul (E<sub>m,initiale</sub> = mgh, altitude initiale prise comme référence de E<sub>P</sub> finale = 0)</label>
+          <label class="fcr-label">2. Calcul (E<sub>m,initiale</sub> = mgh, origine des altitudes en bas de la piste : E<sub>P</sub> finale = 0)</label>
           <input type="text" id="fcrEm1-calc" class="blank-in" placeholder="ex : (0.5×60×15^2) - (60×9.8×20)" style="width:100%;max-width:360px">
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('fcrEm1',-4980,0.05)">Vérifier le calcul</button></div>
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('fcrEm1',-5010,0.05)">Vérifier le calcul</button></div>
           <div class="exo-fb" id="fcrEm1-calc-fb"></div>
         </div>
         <div class="fcr-step" id="fcrEm1-result-step">
           <label class="fcr-label">3. Résultat</label>
           <input type="text" id="fcrEm1-result" class="blank-in" placeholder="en J"> J
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('fcrEm1',-4980,0.03,'W(frott) ≈ −5,0×10³ J (négatif, comme attendu pour un frottement)')">Vérifier le résultat</button></div>
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('fcrEm1',-5010,0.03,'W(frott) ≈ −5,0×10³ J (négatif, comme attendu pour un frottement)')">Vérifier le résultat</button></div>
           <div class="exo-fb" id="fcrEm1-result-fb"></div>
         </div>
         <div class="fcr-step exo-btn-row">
@@ -1156,16 +1157,16 @@ button.cap-toggle:hover{background:#1e4466}
         </div>
         <div class="fcr-step" id="exI2-calc-step"><label class="fcr-label">2. Calcul</label>
           <input type="text" id="exI2-calc" class="blank-in" placeholder="ex : 0.5×55×6.5^2 - 55×9.8×3" style="width:100%;max-width:380px">
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exI2',-224,0.06)">Vérifier le calcul</button></div>
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exI2',-455,0.06)">Vérifier le calcul</button></div>
           <div class="exo-fb" id="exI2-calc-fb"></div>
         </div>
         <div class="fcr-step" id="exI2-result-step"><label class="fcr-label">3. Résultat</label>
           <input type="text" id="exI2-result" class="blank-in" placeholder="en J"> J
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exI2',-224,0.06,'W(frott) ≈ −2,2×10² J')">Vérifier le résultat</button></div>
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exI2',-455,0.06,'W(frott) ≈ −4,6×10² J')">Vérifier le résultat</button></div>
           <div class="exo-fb" id="exI2-result-fb"></div>
         </div>
         <div class="fcr-step exo-btn-row">
-          <button class="btn-reveal" onclick="fcrCorrection('exI2','Wfrott = ΔEm','Wfrott = (0,5×55×6,5²) − (55×9,8×3,0)','Wfrott ≈ −2,2×10² J')">🔎 Correction</button>
+          <button class="btn-reveal" onclick="fcrCorrection('exI2','Wfrott = ΔEm','Wfrott = (0,5×55×6,5²) − (55×9,8×3,0)','Wfrott ≈ −4,6×10² J')">🔎 Correction</button>
           <button class="exo-btn-secondary" onclick="fcrReset('exI2')">↺ Recommencer</button>
         </div>
         <div class="exo-fb" id="exI2-correction"></div>
@@ -1175,7 +1176,7 @@ button.cap-toggle:hover{background:#1e4466}
     <div class="sub-tab-content" id="A-ex-difficile">
       <div class="exo-box" id="exD1-box">
         <h5>Exercice 1 — Chute avec frottement : retrouver le travail des frottements</h5>
-        <div class="exo-enonce">Un plongeur (m = 70 kg) saute d'un plongeoir situé à h = 5,0 m au-dessus de l'eau. Sa vitesse à l'entrée dans l'eau est mesurée : v = 9,0 m·s⁻¹. On prend g = 9,8 N·kg⁻¹ et l'origine de E<sub>P</sub> à la surface de l'eau. Calculer le travail des frottements de l'air pendant la chute (avant l'entrée dans l'eau).</div>
+        <div class="exo-enonce">Un plongeur (m = 70 kg) saute d'un plongeoir situé à h = 5,0 m au-dessus de l'eau. Sa vitesse à l'entrée dans l'eau est mesurée : v = 9,7 m·s⁻¹. On prend g = 9,8 N·kg⁻¹ et l'origine de E<sub>P</sub> à la surface de l'eau. Calculer le travail des frottements de l'air pendant la chute (avant l'entrée dans l'eau).</div>
         <div class="fcr-step"><label class="fcr-label">1. Formule</label>
           <div class="qcm-opts">
             <div class="qcm-opt" onclick="fcrFormule('exD1',this,true)">W<sub>frott</sub> = (½mv² + 0) − (0 + mgh)</div>
@@ -1184,17 +1185,17 @@ button.cap-toggle:hover{background:#1e4466}
           </div>
         </div>
         <div class="fcr-step" id="exD1-calc-step"><label class="fcr-label">2. Calcul</label>
-          <input type="text" id="exD1-calc" class="blank-in" placeholder="ex : 0.5×70×9^2 - 70×9.8×5" style="width:100%;max-width:380px">
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exD1',-568,0.06)">Vérifier le calcul</button></div>
+          <input type="text" id="exD1-calc" class="blank-in" placeholder="ex : 0.5×70×9.7^2 - 70×9.8×5" style="width:100%;max-width:380px">
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrCalc('exD1',-137,0.06)">Vérifier le calcul</button></div>
           <div class="exo-fb" id="exD1-calc-fb"></div>
         </div>
         <div class="fcr-step" id="exD1-result-step"><label class="fcr-label">3. Résultat</label>
           <input type="text" id="exD1-result" class="blank-in" placeholder="en J"> J
-          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exD1',-568,0.06,'W(frott) ≈ −5,7×10² J (proche de 0 : les frottements de l\\'air sont faibles sur une chute courte)')">Vérifier le résultat</button></div>
+          <div class="exo-btn-row"><button class="exo-btn" onclick="fcrResult('exD1',-137,0.06,'W(frott) ≈ −1,4×10² J : valeur faible devant l\'énergie potentielle initiale (3,4×10³ J), les frottements de l\'air ont peu d\'effet sur une chute aussi courte')">Vérifier le résultat</button></div>
           <div class="exo-fb" id="exD1-result-fb"></div>
         </div>
         <div class="fcr-step exo-btn-row">
-          <button class="btn-reveal" onclick="fcrCorrection('exD1','Wfrott = ΔEm','Wfrott = (0,5×70×9,0²) − (70×9,8×5,0)','Wfrott ≈ −5,7×10² J')">🔎 Correction</button>
+          <button class="btn-reveal" onclick="fcrCorrection('exD1','Wfrott = ΔEm','Wfrott = (0,5×70×9,7²) − (70×9,8×5,0)','Wfrott ≈ −1,4×10² J')">🔎 Correction</button>
           <button class="exo-btn-secondary" onclick="fcrReset('exD1')">↺ Recommencer</button>
         </div>
         <div class="exo-fb" id="exD1-correction"></div>
@@ -1501,7 +1502,7 @@ button.cap-toggle:hover{background:#1e4466}
 
       <div class="cours-video-box">
         <video src="porteurs-de-charges.mp4" controls preload="metadata"></video>
-        <span>Circuit ouvert puis fermé : tant que l'interrupteur est ouvert, les porteurs de charge (points bleus, dans le métal ; ions Na⁺/Cl⁻, dans la solution ionique) sont immobiles. Dès la fermeture du circuit, ils se mettent en mouvement de façon ordonnée dans tout le circuit, simultanément — c'est ce déplacement d'ensemble qui constitue le courant électrique.</span>
+        <span>Circuit ouvert puis fermé : tant que l'interrupteur est ouvert, les porteurs de charge (points bleus, dans le métal ; ions Na⁺/Cl⁻, dans la solution ionique) n'ont pas de déplacement d'ensemble (leur agitation désordonnée n'est pas représentée). Dès la fermeture du circuit, ils se déplacent de façon ordonnée dans tout le circuit, simultanément — c'est ce déplacement d'ensemble qui constitue le courant électrique.</span>
       </div>
 
       <p style="font-size:.9rem;line-height:1.6">Le <strong>débit de charges électriques</strong> correspond à la quantité de charges qui traversent la section d'un circuit par unité de temps. Ce débit est appelé <strong>intensité du courant électrique</strong> :</p>
@@ -2288,6 +2289,21 @@ function glossFilter(part){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
@@ -2295,7 +2311,7 @@ function FCR(f,c,r){
 }
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -2331,8 +2347,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -2856,7 +2871,7 @@ function renderChute(){
   var ep = mgh0*(1-tau*tau);
   var em, ec;
   if(chuteState.frott){
-    em = mgh0*(1-0.30*tau);
+    em = mgh0*(1-0.30*tau*tau);
     ec = Math.max(0, em-ep);
   } else {
     em = mgh0;
@@ -3067,21 +3082,23 @@ var PY_SKELETON =
 "g = 9.8         # intensite de pesanteur, en N/kg\n" +
 "dt = 0.10       # intervalle de temps entre deux mesures, en s\n\n" +
 "t = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])\n" +
-"z = np.array([2.00, 1.95, 1.80, 1.56, 1.21, 0.78, 0.25])   # altitude, en m\n\n" +
+"z = np.array([2.00, 1.95, 1.80, 1.56, 1.22, 0.78, 0.24])   # altitude, en m\n\n" +
 "# 1) Calculer la vitesse par derivation numerique (methode des differences finies centrees)\n" +
 "v = np.zeros_like(z)\n" +
-"v[1:-1] = ___   # remplace par : (z[2:] - z[:-2]) / (2*dt)\n" +
+"v[1:-1] = ___   # difference entre z[2:] et z[:-2], divisee par la duree correspondante\n" +
 "v[0] = (z[1]-z[0])/dt\n" +
 "v[-1] = (z[-1]-z[-2])/dt\n\n" +
 "# 2) Calculer EC, EP et Em pour chaque instant\n" +
-"EC = ___         # remplace par : 0.5*m*v**2\n" +
-"EP = ___         # remplace par : m*g*z\n" +
-"Em = EC + EP\n";
+"EC = ___         # energie cinetique, en fonction de m et v\n" +
+"EP = ___         # energie potentielle de pesanteur, en fonction de m, g et z\n" +
+"Em = EC + EP\n\n" +
+"# 3) On retire le premier et le dernier point (vitesse trop imprecise aux extremites)\n" +
+"t, EC, EP, Em = t[1:-1], EC[1:-1], EP[1:-1], Em[1:-1]\n";
 
 var PY_CORRECTION = PY_SKELETON
-  .replace('v[1:-1] = ___   # remplace par : (z[2:] - z[:-2]) / (2*dt)', 'v[1:-1] = (z[2:] - z[:-2]) / (2*dt)')
-  .replace('EC = ___         # remplace par : 0.5*m*v**2', 'EC = 0.5*m*v**2')
-  .replace('EP = ___         # remplace par : m*g*z', 'EP = m*g*z');
+  .replace('v[1:-1] = ___   # difference entre z[2:] et z[:-2], divisee par la duree correspondante', 'v[1:-1] = (z[2:] - z[:-2]) / (2*dt)')
+  .replace('EC = ___         # energie cinetique, en fonction de m et v', 'EC = 0.5*m*v**2')
+  .replace('EP = ___         # energie potentielle de pesanteur, en fonction de m, g et z', 'EP = m*g*z');
 
 var pyodideReadyPromise = null;
 function getPyodideInstance(){
