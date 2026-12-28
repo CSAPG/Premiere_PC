@@ -366,6 +366,7 @@ table.macromicro td.macro-cell{font-weight:600}
 .exo-btn-secondary:hover{background:var(--bleu-clair)}
 .exo-fb.correction{display:block;background:var(--bleu-clair);border:1.5px solid var(--bleu-moyen);color:var(--texte);border-radius:8px;padding:10px 14px;margin-top:8px;font-size:.85rem;line-height:1.6}
 </style>
+</head>
 <body>
 
 <div class="header">
@@ -452,7 +453,7 @@ table.macromicro td.macro-cell{font-weight:600}
 
   <div class="cap-panel" id="capPanel">
     <p><strong>Expliquer qualitativement</strong> le lien entre les grandeurs macroscopiques de description d'un fluide et le comportement microscopique des entités qui le constituent.</p>
-    <p><strong>Utiliser la loi de Mariotte.</strong></p>
+    <p><strong>Utiliser la loi de Mariotte.</strong> Tester la loi de Mariotte, par exemple en utilisant un dispositif comportant un microcontrôleur.</p>
     <p><strong>Exploiter la relation</strong> F = P.S pour déterminer la force pressante exercée par un fluide sur une surface plane S soumise à la pression P.</p>
     <p><strong>Dans le cas d'un fluide incompressible au repos</strong>, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P₂−P₁ = ρg(z₁−z₂). Tester la loi fondamentale de la statique des fluides.</p>
   </div>
@@ -588,7 +589,7 @@ table.macromicro td.macro-cell{font-weight:600}
         <div class="val"><span class="num">1,8 m²</span><span class="lbl">Surface S</span></div>
         <div class="val"><span class="num" id="fpFval">9,0×10⁵ N</span><span class="lbl">Force pressante F = P×S</span></div>
       </div>
-      <div class="exemple-box"><strong>Exemple :</strong> à une profondeur donnée, un plongeur peut subir une pression P = 2,0×10⁵ Pa sur une surface de peau S = 1,8 m². La force pressante résultante vaut F = P×S = 2,0×10⁵ × 1,8 ≈ 3,6×10⁵ N — d'où l'importance de la combinaison de plongée pour répartir cette pression sur tout le corps !</div>
+      <div class="exemple-box"><strong>Exemple :</strong> à une profondeur donnée, un plongeur peut subir une pression P = 2,0×10⁵ Pa sur une surface de peau S = 1,8 m². La force pressante résultante vaut F = P×S = 2,0×10⁵ × 1,8 ≈ 3,6×10⁵ N — une valeur très élevée, que le corps supporte parce qu'il est constitué en grande partie d'eau, quasi incompressible, et que l'air des poumons est à la même pression. La combinaison protège du froid ; elle ne modifie pas la pression subie.</div>
     </div>
 
     <div class="card" style="border-left:4px solid var(--orange);">
@@ -613,7 +614,7 @@ table.macromicro td.macro-cell{font-weight:600}
 
     <div class="card" style="background:var(--gris-fond);border-style:dashed;">
       <div class="card-title"><span class="icon" style="background:#fff;color:var(--texte-leger);">📚</span>Pour s'entraîner</div>
-      <p style="font-size:.85rem;">TD : Plongée en apnée p224 (voir onglet <strong>Méthode &amp; TD</strong>) • Exercices p231 n°29 (calculer une force pressante) et p234 n°43 (bouchon de champagne) — voir onglet <strong>Exercices</strong>.</p>
+      <p style="font-size:.85rem;">TD : Plongée en apnée p224 (voir onglet <strong>Activités</strong>) • Exercices p231 n°29 (calculer une force pressante) et p234 n°43 (bouchon de champagne) — voir onglet <strong>Exercices</strong>.</p>
     </div>
 
     
@@ -659,7 +660,7 @@ table.macromicro td.macro-cell{font-weight:600}
       <div class="sim-readout">
         <div class="val"><span class="num" id="mVval">5,0 L</span><span class="lbl">Volume V</span></div>
         <div class="val"><span class="num" id="mPval">1,00×10⁵ Pa</span><span class="lbl">Pression P</span></div>
-        <div class="val"><span class="num" id="mPVval">5,0×10⁵</span><span class="lbl">Produit P×V (constant ✓)</span></div>
+        <div class="val"><span class="num" id="mPVval">5,0×10⁵ Pa·L</span><span class="lbl">Produit P×V (constant ✓)</span></div>
       </div>
       <div class="remarque-box"><strong>Constat :</strong> quel que soit le volume choisi, le produit P×V reste constant : lorsque le volume diminue, la pression augmente dans les mêmes proportions (et inversement). C'est la loi de Mariotte.</div>
     </div>
@@ -756,7 +757,7 @@ table.macromicro td.macro-cell{font-weight:600}
       </svg>
       <div class="redox-slider-wrap">
         <span class="redox-slider-label">Surface</span>
-        <input type="range" min="0" max="10" step="0.5" value="1.8" id="statSlider" class="redox-slider" oninput="statUpdate(this.value)">
+        <input type="range" min="0" max="10" step="0.1" value="1.8" id="statSlider" class="redox-slider" oninput="statUpdate(this.value)">
         <span class="redox-slider-label">Fond</span>
       </div>
       <div class="sim-readout">
@@ -893,7 +894,7 @@ table.macromicro td.macro-cell{font-weight:600}
       <div class="qnum">Observation</div>
       <div class="qtext">La feuille de papier reste collée sur le verre et se courbe légèrement vers l'intérieur du verre.</div>
       <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">👁 Afficher l'explication</button>
-      <div class="reveal-body">La pression atmosphérique exerce sur la feuille de papier, de bas en haut, une force pressante F = P<sub>atm</sub> × S. Cette force pressante compense (et dépasse légèrement) le poids de l'eau contenue dans le verre : la feuille reste donc plaquée contre le verre. Cette expérience illustre, comme l'ampoule à décanter évoquée en introduction, que <strong>la pression atmosphérique exerce des forces pressantes bien réelles</strong>, souvent insoupçonnées car elles s'exercent dans toutes les directions et s'équilibrent habituellement.</div>
+      <div class="reveal-body">La pression atmosphérique exerce sur la feuille de papier, de bas en haut, une force pressante F = P<sub>atm</sub> × S. Cette force pressante compense (et dépasse légèrement) le poids de l'eau contenue dans le verre : la feuille reste donc plaquée contre le verre. Cette expérience illustre, comme la canette évoquée en introduction, que <strong>la pression atmosphérique exerce des forces pressantes bien réelles</strong>, souvent insoupçonnées car elles s'exercent dans toutes les directions et s'équilibrent habituellement.</div>
     </div>
 
   
@@ -964,8 +965,8 @@ table.macromicro td.macro-cell{font-weight:600}
       <div class="qtext">Le volume d'air contenu dans les poumons de l'apnéiste en surface est V₀ = 6,0 L. En supposant la température du corps constante, estimer le volume occupé par cet air à 20 m de profondeur (en L).</div>
       <input type="text" class="blank-in" id="apnee3in" placeholder="V(20) = ... L" style="width:170px;">
       <div class="exo-btn-row">
-        <button class="exo-btn" onclick="checkNum('apnee3in',1.99,0.03,'apnee3fb',FCR('P<sub>atm</sub>×V₀ = P(20)×V(20)','V(20) = (1,0×10⁵×6,0) / 3,0×10⁵','V(20) ≈ 2,0 L — le volume est divisé par 3, d\'où le risque en remontée rapide'),'Utilise la loi de Mariotte : P_atm×V₀ = P(20)×V(20), avec P(20) ≈ 3,0×10⁵ Pa trouvé à la question 2.')">✓ Vérifier</button>
-        <button class="exo-btn-secondary" onclick="showCorrection('apnee3fb',FCR('P<sub>atm</sub>×V₀ = P(20)×V(20)','V(20) = (1,0×10⁵×6,0) / 3,0×10⁵','V(20) ≈ 2,0 L — le volume est divisé par 3, d\'où le risque en remontée rapide'))">👁 Correction</button>
+        <button class="exo-btn" onclick="checkNum('apnee3in',1.99,0.03,'apnee3fb',FCR('P<sub>atm</sub>×V₀ = P(20)×V(20)','V(20) = (1,0×10⁵×6,0) / 3,0×10⁵','V(20) ≈ 2,0 L — le volume est divisé par 3 ; il reprend sa valeur de 6,0 L à la remontée'),'Utilise la loi de Mariotte : P_atm×V₀ = P(20)×V(20), avec P(20) ≈ 3,0×10⁵ Pa trouvé à la question 2.')">✓ Vérifier</button>
+        <button class="exo-btn-secondary" onclick="showCorrection('apnee3fb',FCR('P<sub>atm</sub>×V₀ = P(20)×V(20)','V(20) = (1,0×10⁵×6,0) / 3,0×10⁵','V(20) ≈ 2,0 L — le volume est divisé par 3 ; il reprend sa valeur de 6,0 L à la remontée'))">👁 Correction</button>
         <button class="exo-btn-secondary" onclick="resetExo('apnee3in','apnee3fb')">↺ Recommencer</button>
       </div>
       <div class="exo-fb" id="apnee3fb"></div>
@@ -1112,8 +1113,8 @@ table.macromicro td.macro-cell{font-weight:600}
       <div class="exo-enonce">La pression à l'intérieur d'une bouteille de champagne vaut P = 6,0×10⁵ Pa et s'exerce sur le bouchon, de surface S = 4,9 cm². Calculer la force pressante F exercée sur le bouchon (en N).</div>
       <input type="text" id="ex7in" placeholder="F = ... N" style="padding:7px 10px;border:1.5px solid var(--gris-bord);border-radius:6px;font-family:'DM Mono',monospace;width:140px;">
       <div class="exo-btn-row">
-        <button class="exo-btn" onclick="checkNum('ex7in',294,0.03,'ex7fb',FCR('F = P×S (S convertie en m²)','F = 6,0×10⁵ × 4,9×10⁻⁴','F ≈ 2,9×10² N (soit ≈ 30 kg !)'),'Ce n\'est pas ça. Attention à convertir S en m² avant de calculer F = P×S.')">✓ Vérifier</button>
-        <button class="exo-btn-secondary" onclick="showCorrection('ex7fb',FCR('F = P×S (S convertie en m²)','F = 6,0×10⁵ × 4,9×10⁻⁴','F ≈ 2,9×10² N (soit ≈ 30 kg !)'))">👁 Correction</button>
+        <button class="exo-btn" onclick="checkNum('ex7in',294,0.03,'ex7fb',FCR('F = P×S (S convertie en m²)','F = 6,0×10⁵ × 4,9×10⁻⁴','F ≈ 2,9×10² N (soit le poids d\'un objet d\'environ 30 kg)'),'Ce n\'est pas ça. Attention à convertir S en m² avant de calculer F = P×S.')">✓ Vérifier</button>
+        <button class="exo-btn-secondary" onclick="showCorrection('ex7fb',FCR('F = P×S (S convertie en m²)','F = 6,0×10⁵ × 4,9×10⁻⁴','F ≈ 2,9×10² N (soit le poids d\'un objet d\'environ 30 kg)'))">👁 Correction</button>
         <button class="exo-btn-secondary" onclick="resetExo('ex7in','ex7fb')">↺ Recommencer</button>
       </div>
       <div class="exo-fb" id="ex7fb"></div>
@@ -1157,7 +1158,7 @@ table.macromicro td.macro-cell{font-weight:600}
     <div class="exo-box">
       <h5><span class="diff-badge d5">APPLICATION</span>p234 n°44 — Surpression pulmonaire</h5>
       <div class="exo-enonce">
-        Un plongeur remonte rapidement de 10 m de profondeur vers la surface en bloquant sa respiration. Le volume d'air dans ses poumons à 10 m est V₁ = 6,0 L. (ρ<sub>eau de mer</sub> = 1,00×10³ kg·m⁻³, g = 9,8 N·kg⁻¹, P<sub>atm</sub> = 1,0×10⁵ Pa)<br><br>
+        Un plongeur en bouteille (qui respire de l'air comprimé en profondeur) remonte rapidement de 10 m de profondeur vers la surface en bloquant sa respiration. Le volume d'air dans ses poumons à 10 m est V₁ = 6,0 L. (plongée en lac : ρ<sub>eau douce</sub> = 1,00×10³ kg·m⁻³, g = 9,8 N·kg⁻¹, P<sub>atm</sub> = 1,0×10⁵ Pa)<br><br>
         <strong>a.</strong> Calculer la pression P₁ subie à 10 m de profondeur (en Pa, ×10⁵).<br>
         <strong>b.</strong> En utilisant la loi de Mariotte (température corporelle constante), calculer le volume V₂ occupé par cet air en surface (en L).
       </div>
@@ -1175,7 +1176,7 @@ table.macromicro td.macro-cell{font-weight:600}
 
     <div class="exo-box">
       <h5><span class="diff-badge d5">APPLICATION — Résolution de problème</span>p238 n°54 — Le profondimètre</h5>
-      <div class="exo-enonce">Un profondimètre de plongée indique une pression P = 2,5×10⁵ Pa. Déterminer la profondeur z à laquelle se trouve le plongeur (eau de mer ρ = 1,025×10³ kg·m⁻³, g = 9,8 N·kg⁻¹, P<sub>atm</sub> = 1,0×10⁵ Pa), en m. <span style="color:var(--texte-leger);font-style:italic;">Utilise la fiche méthode de résolution de problème p432 (onglet Méthode &amp; TD).</span></div>
+      <div class="exo-enonce">Un profondimètre de plongée indique une pression P = 2,5×10⁵ Pa. Déterminer la profondeur z à laquelle se trouve le plongeur (eau de mer ρ = 1,025×10³ kg·m⁻³, g = 9,8 N·kg⁻¹, P<sub>atm</sub> = 1,0×10⁵ Pa), en m. <span style="color:var(--texte-leger);font-style:italic;">Utilise la fiche méthode de résolution de problème p432 (onglet Activités).</span></div>
       <input type="text" id="ex10in" placeholder="z = ... m" style="padding:7px 10px;border:1.5px solid var(--gris-bord);border-radius:6px;font-family:'DM Mono',monospace;width:140px;">
       <div class="exo-btn-row">
         <button class="exo-btn" onclick="checkNum('ex10in',14.9,0.04,'ex10fb',FCR('z = (P − P<sub>atm</sub>)/(ρg)','z = (2,5×10⁵ − 1,0×10⁵)/(1,025×10³×9,8)','z ≈ 15 m'),'Ce n\'est pas ça. Isole z dans P = P_atm + ρgz.')">✓ Vérifier</button>
@@ -1459,8 +1460,8 @@ function glossFilter(){
 
 /* === Vérification d'égalité entre deux valeurs saisies (tolérance relative) === */
 function checkEqual(id1, id2, fbId, tol, msgOk, msgKo){
-  var a = parseFloat(document.getElementById(id1).value.replace(',','.'));
-  var b = parseFloat(document.getElementById(id2).value.replace(',','.'));
+  var a = lireNombre(document.getElementById(id1).value);
+  var b = lireNombre(document.getElementById(id2).value);
   var fb = document.getElementById(fbId);
   if(isNaN(a) || isNaN(b)){
     fb.className = 'exo-fb ko';
@@ -1498,8 +1499,7 @@ var egSolved = [false,false,false,false];
 var egDigits = ['','','',''];
 
 function egCheck(num, inputId, correct, tol, fcrMsg, digit){
-  var raw = document.getElementById(inputId).value.replace(',','.').trim();
-  var v = parseFloat(raw);
+  var v = lireAvecUnite(inputId, correct);
   var fb = document.getElementById('egFb'+num);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1655,6 +1655,28 @@ function resetQCM(group, fbId){
   }
 }
 
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
+/* Si l'unité affichée est « ×10⁵ Pa », « ×10⁴ N » ou « kN », on accepte aussi la valeur complète */
+function lireAvecUnite(inputId, correct){
+  var el = document.getElementById(inputId), v = lireNombre(el.value);
+  var txt = el.placeholder || '';
+  var m = txt.match(/×\s*10([⁰¹²³⁴-⁹]+)/), k = m ? Math.pow(10, +supToNum(m[1]).slice(1)) : (/kN/.test(txt) ? 1000 : 1);
+  return (k > 1 && Math.abs(v) > 100*Math.abs(correct)) ? v/k : v;
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span><span class="fcr-line"><strong>Calcul :</strong> '+c+'</span><span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
@@ -1698,10 +1720,10 @@ function checkWord(inputId, keywords, fbId, msgOk, msgKo){
 
 /* === Vérification de cohérence entre deux produits (ex : test expérimental P1V1 = P2V2) === */
 function checkConsistency(id1, id2, id3, id4, fbId, label, msgOk, msgKo){
-  var a = parseFloat(document.getElementById(id1).value.replace(',','.'));
-  var b = parseFloat(document.getElementById(id2).value.replace(',','.'));
-  var c = parseFloat(document.getElementById(id3).value.replace(',','.'));
-  var d = parseFloat(document.getElementById(id4).value.replace(',','.'));
+  var a = lireNombre(document.getElementById(id1).value);
+  var b = lireNombre(document.getElementById(id2).value);
+  var c = lireNombre(document.getElementById(id3).value);
+  var d = lireNombre(document.getElementById(id4).value);
   var fb = document.getElementById(fbId);
   if([a,b,c,d].some(isNaN)){
     fb.className = 'exo-fb ko';
@@ -1716,8 +1738,7 @@ function checkConsistency(id1, id2, id3, id4, fbId, label, msgOk, msgKo){
 
 
 function checkNum(inputId, correct, tol, fbId, msgOk, msgKo){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireAvecUnite(inputId, correct);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1735,8 +1756,8 @@ function checkNum(inputId, correct, tol, fbId, msgOk, msgKo){
 
 /* === Exercice p234 n°44 (deux réponses a et b) === */
 function checkEx9(){
-  var va = parseFloat(document.getElementById('ex9ina').value.replace(',', '.'));
-  var vb = parseFloat(document.getElementById('ex9inb').value.replace(',', '.'));
+  var va = lireAvecUnite('ex9ina', 2.0);
+  var vb = lireNombre(document.getElementById('ex9inb').value);
   var fb = document.getElementById('ex9fb');
   var okA = !isNaN(va) && Math.abs(va - 1.98) / 1.98 < 0.03;
   var okB = !isNaN(vb) && Math.abs(vb - 11.88) / 11.88 < 0.05;
@@ -1801,7 +1822,7 @@ function mUpdate(val){
   var P = k / V;
   document.getElementById('mVval').textContent = V.toLocaleString('fr-FR',{minimumFractionDigits:1}) + ' L';
   document.getElementById('mPval').textContent = (P/1e5).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '×10⁵ Pa';
-  document.getElementById('mPVval').textContent = (P*V/1e5).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '×10⁵';
+  document.getElementById('mPVval').textContent = (P*V/1e5).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '×10⁵ Pa·L';
   // taille visuelle du gaz proportionnelle à V (2 à 10 L -> largeur 20 à 240 px)
   var w = 20 + (V-2)/(10-2)*240;
   w = Math.min(w, 258);
