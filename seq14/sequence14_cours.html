@@ -835,6 +835,8 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
       <div class="chrono-wrap">
         <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
           <rect width="560" height="220" rx="10" fill="#FAFBFC"/>
+          <defs><pattern id="grilleMs" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10,0 L0,0 L0,10" fill="none" stroke="#DDE3EC" stroke-width=".7"/></pattern></defs>
+          <rect x="40" y="20" width="500" height="160" fill="url(#grilleMs)"/>
           <line x1="40" y1="70" x2="540" y2="70" stroke="#DDE3EC"/>
           <line x1="40" y1="150" x2="540" y2="150" stroke="#DDE3EC"/>
           <text x="10" y="74" font-family="Outfit,sans-serif" font-size="11" font-weight="800" fill="#2D5F8A">M₁</text>
@@ -848,7 +850,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
           <text x="40" y="200" font-family="Nunito,sans-serif" font-size="10" fill="#5A6B7A">0</text>
           <!-- échelle temporelle -->
           <line x1="40" y1="20" x2="40" y2="205" stroke="#DDE3EC" stroke-dasharray="2,2"/>
-          <text x="480" y="35" font-family="Nunito,sans-serif" font-size="10" fill="#5A6B7A">échelle : 10 ms / grand carreau (10 px)</text>
+          <text x="535" y="30" text-anchor="end" font-family="Nunito,sans-serif" font-size="10" fill="#5A6B7A">échelle : 1 carreau ↔ 1 ms</text>
           <defs><marker id="chm" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M3,0 L3,6" stroke="#1A2A3A" stroke-width="1.2"/></marker></defs>
         </svg>
       </div>
@@ -1111,7 +1113,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
             <div class="qnum">EXPLOITATION (4) — Question ouverte</div>
             <div class="qtext">Modifie x<sub>M</sub> dans le code pour une valeur proche de L (par exemple 28 cm) et relance. Décris ce que tu observes sur le décalage entre les deux courbes, et explique pourquoi.</div>
             <button class="btn-reveal" onclick="this.nextElementSibling.classList.toggle('open')">👁️ Voir la réponse</button>
-            <div class="reveal-body"><strong>Réponse :</strong> le décalage devient plus important, car τ = x<sub>M</sub>/v augmente avec x<sub>M</sub> : le point M étant plus loin de la source, l'onde met plus de temps à l'atteindre.</div>
+            <div class="reveal-body"><strong>Réponse :</strong> le décalage devient plus important, car τ = x<sub>M</sub>/v augmente avec x<sub>M</sub> : le point M étant plus loin de la source, l'onde met plus de temps à l'atteindre. Avec x<sub>M</sub> = 28 cm et v = 40 cm·s⁻¹, τ = 0,70 s : M ne se met en mouvement qu'à t = 700 ms.</div>
           </div>
         </div>
         <div id="pyExploitSpatial" style="display:none">
@@ -1540,7 +1542,7 @@ table.couples td{padding:8px;border:1px solid var(--gris-bord);vertical-align:mi
         </div>
       </a>
 
-      <a href="http://www.acgrenoble.fr/disciplines/spc/genevieve_tulloue/file/gtulloue/Ondes/cuve_ondes/propagation_onde_circulaire.html" target="_blank" rel="noopener" style="text-decoration:none;">
+      <a href="http://www.ac-grenoble.fr/disciplines/spc/genevieve_tulloue/file/gtulloue/Ondes/cuve_ondes/propagation_onde_circulaire.html" target="_blank" rel="noopener" style="text-decoration:none;">
         <div class="bilan-card" style="cursor:pointer;transition:box-shadow 0.2s;border-left:4px solid var(--violet);" onmouseover="this.style.boxShadow='0 4px 16px rgba(123,79,166,0.18)'" onmouseout="this.style.boxShadow=''">
           <h4 style="color:var(--violet);">🔁 Propagation d'une onde circulaire</h4>
           <p style="font-size:0.82rem;color:var(--texte-leger);margin-top:4px;line-height:1.5;">Académie de Grenoble — animation d'une cuve à ondes (onde circulaire à la surface de l'eau).</p>
@@ -1668,14 +1670,28 @@ function qcmCheck(el,isCorrect){
 }
 
 /* ===== Formule / Calcul / Résultat ===== */
+/* Lecture d'un nombre saisi : virgule ou point, espaces, signe −, ×10⁻⁷, x10^-7, e-7 */
+function supToNum(s){
+  return String(s).replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){
+    return '^' + m.split('').map(function(c){ return c==='⁻' ? '-' : c==='⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join('');
+  });
+}
+function lireNombre(raw){
+  var s = supToNum(raw).replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').toLowerCase().replace(/^.*[=≈]/,'');
+  var p = s.match(/^([+-]?)10\^([+-]?\d+)/);
+  if(p) return parseFloat(p[1]+'1e'+p[2]);
+  var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·]10(?:\^?([+-]?\d+))?|e([+-]?\d+))?/);
+  if(!m) return NaN;
+  var ex = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : (/[x×*·]10/.test(m[0]) ? '1' : '0');
+  return parseFloat(m[1]+'e'+ex);
+}
 function FCR(f,c,r){
   return '<span class="fcr-line"><strong>Formule :</strong> '+f+'</span>'
        + '<span class="fcr-line"><strong>Calcul :</strong> '+c+'</span>'
        + '<span class="fcr-line"><strong>Résultat :</strong> '+r+'</span>';
 }
 function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
-  var raw = document.getElementById(inputId).value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(inputId).value);
   var fb = document.getElementById(fbId);
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -1690,7 +1706,7 @@ function checkFCR(inputId, correct, tol, fbId, formule, calc, resultat){
 /* ===== Applications en 3 étapes : Formule (QCM) → Calcul (expression) → Résultat ===== */
 function safeEvalExpr(str){
   if(!str) return null;
-  var s = str.replace(/,/g,'.').replace(/×/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
+  var s = str.replace(/[⁺⁻⁰¹²³⁴-⁹]+/g, function(m){ return '**('+supToNum(m).slice(1)+')'; }).replace(/\^\s*([+\-−]?\s*[\d.]+)/g,'**($1)').replace(/\^/g,'**').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[×x]/g,'*').replace(/·/g,'*').replace(/÷/g,'/')
              .replace(/²/g,'**2').replace(/³/g,'**3').replace(/\s+/g,'');
   if(!s || !/^[0-9.eE+\-*/().]+$/.test(s)) return null;
   try{
@@ -1726,8 +1742,7 @@ function fcrCalc(id, expected, tol){
   }
 }
 function fcrResult(id, expected, tol, resultText){
-  var raw = document.getElementById(id+'-result').value.replace(',', '.').trim();
-  var v = parseFloat(raw);
+  var v = lireNombre(document.getElementById(id+'-result').value);
   var fb = document.getElementById(id+'-result-fb');
   if(isNaN(v)){
     fb.className = 'exo-fb ko';
@@ -2018,9 +2033,9 @@ var PY_SKELETON_TEMPOREL = [
 '',
 '### Données non modifiables',
 'L = 30       # longueur totale de la cuve en cm',
-'tmax = 250   # date de fin en ms',
+'tmax = 800   # date de fin en ms',
 'Amax = 10    # amplitude maximale en mm',
-'N = 300      # nombre de points calculés',
+'N = 800      # nombre de points calculés',
 '',
 '### Test de validité des données',
 'probleme = []',
@@ -2052,7 +2067,11 @@ var PY_SKELETON_TEMPOREL = [
 '        ti = i*tmax/N',
 '        t.append(ti)',
 '        yS.append(y(ti))',
-'        yM.append(y(ti - 1000*xM/v))'
+'        retard = 1000*xM/v          # retard en M, en ms',
+'        if ti < retard:',
+'            yM.append(0)            # l\'onde n\'a pas encore atteint M',
+'        else:',
+'            yM.append(y(ti - retard))'
 ].join('\n');
 
 var PY_CORRECTION_TEMPOREL = PY_SKELETON_TEMPOREL
