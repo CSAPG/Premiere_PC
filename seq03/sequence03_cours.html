@@ -337,14 +337,14 @@ table.tex select{width:100%;padding:5px;border-radius:5px;border:1px solid var(-
 
   <div class="cap-panel" id="capPanel">
     <p><strong>Capacités exigibles (B.O.) :</strong></p>
-    <p>— Déterminer une quantité de matière à partir de la masse et de la masse molaire d'une espèce solide.</p>
-    <p>— Déterminer une quantité de matière à partir du volume et du volume molaire d'une espèce gazeuse.</p>
-    <p>— Déterminer une quantité de matière dissoute à partir de la concentration et du volume d'une solution.</p>
-    <p>— Exploiter la relation entre les concentrations et les volumes de solutions mère et fille lors d'une dilution ; utiliser le facteur de dilution.</p>
-    <p>— Établir et exploiter la relation entre l'absorbance et la concentration d'une espèce colorée en solution (loi de Beer-Lambert).</p>
-    <p>— Déterminer une concentration inconnue à partir d'une mesure d'absorbance et d'une courbe d'étalonnage.</p>
-    <p>— Citer le domaine de validité de la loi de Beer-Lambert.</p>
-    <p>— Mettre en œuvre un protocole de dosage par étalonnage utilisant la spectrophotométrie (compétence expérimentale).</p>
+    <p>— Déterminer la masse molaire d'une espèce à partir des masses molaires atomiques des éléments qui la composent.</p>
+    <p>— Déterminer la quantité de matière contenue dans un échantillon de corps pur à partir de sa masse et du tableau périodique.</p>
+    <p>— Utiliser le volume molaire d'un gaz pour déterminer une quantité de matière.</p>
+    <p>— Déterminer la quantité de matière de chaque espèce dans un mélange (liquide ou solide) à partir de sa composition.</p>
+    <p>— Déterminer la quantité de matière d'un soluté à partir de sa concentration en masse ou en quantité de matière et du volume de solution.</p>
+    <p>— Expliquer ou prévoir la couleur d'une espèce en solution à partir de son spectre UV-visible.</p>
+    <p>— Déterminer la concentration d'un soluté à partir de données expérimentales relatives à l'absorbance de solutions de concentrations connues.</p>
+    <p>— Proposer et mettre en œuvre un protocole pour réaliser une gamme étalon et déterminer la concentration d'une espèce colorée en solution par des mesures d'absorbance. Tester les limites d'utilisation du protocole.</p>
   </div>
 
   <div class="tabs">
@@ -619,6 +619,12 @@ table.tex select{width:100%;padding:5px;border-radius:5px;border:1px solid var(-
       <p style="margin-top:8px;">L'absorbance dépend de la <strong>nature de l'espèce dissoute</strong> et de la <strong>longueur d'onde</strong> de la radiation utilisée ; elle est proportionnelle à l'<strong>épaisseur ℓ</strong> de solution traversée.</p>
     </div>
 
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:var(--orange-clair);color:var(--orange);">🌈</span>Spectre UV-visible et couleur</div>
+      <p>Le <strong>spectre UV-visible</strong> d'une solution est la courbe A = f(λ). La longueur d'onde λ<sub>max</sub> du maximum d'absorption permet de prévoir la couleur : une solution qui absorbe une seule bande du visible a la <strong>couleur complémentaire</strong> de la couleur absorbée.</p>
+      <p style="margin-top:8px;"><strong>Exemple :</strong> le permanganate de potassium absorbe vers 530 nm (vert) ; sa solution est magenta. Une espèce qui n'absorbe que dans l'UV est incolore.</p>
+    </div>
+
     <div class="section-title"><span class="icon">⭐</span>c. Loi de Beer-Lambert</div>
     <div class="card">
       <div class="card-title"><span class="icon" style="background:var(--orange-clair);color:var(--orange);">A</span>La relation à connaître</div>
@@ -796,9 +802,9 @@ table.tex select{width:100%;padding:5px;border-radius:5px;border:1px solid var(-
       <div class="accord-body">
         <p>Exemple avec le permanganate de potassium (KMnO₄), largeur de cuve initiale ℓ = 1,0 cm :</p>
         <ul style="padding-left:1.2rem;line-height:1.7;">
-          <li>Pour c₁ = 200 mmol·L⁻¹, on lit A₁ ≈ 0,50.</li>
-          <li>En doublant la concentration (c₂ = 400 mmol·L⁻¹, ℓ inchangée), on lit A₂ ≈ 1,00, soit A₂/A₁ ≈ <strong>2,0</strong>.</li>
-          <li>En revenant à c₁ = 200 mmol·L⁻¹ et en doublant la largeur de cuve (ℓ = 2,0 cm), on lit A₃ ≈ 1,00 également, soit A₃/A₁ ≈ <strong>2,0</strong>.</li>
+          <li>Pour c₁ = 200 µmol·L⁻¹, on lit A₁ ≈ 0,50.</li>
+          <li>En doublant la concentration (c₂ = 400 µmol·L⁻¹, ℓ inchangée), on lit A₂ ≈ 1,00, soit A₂/A₁ ≈ <strong>2,0</strong>.</li>
+          <li>En revenant à c₁ = 200 µmol·L⁻¹ et en doublant la largeur de cuve (ℓ = 2,0 cm), on lit A₃ ≈ 1,00 également, soit A₃/A₁ ≈ <strong>2,0</strong>.</li>
         </ul>
         <p>Les valeurs exactes lues sur le simulateur dépendent de l'espèce et des réglages choisis, mais le résultat attendu est toujours le même : doubler c <strong>ou</strong> doubler ℓ double l'absorbance A, car A = ε·ℓ·c est proportionnelle à chacun de ces deux facteurs pris séparément.</p>
       </div>
@@ -930,7 +936,7 @@ table.tex select{width:100%;padding:5px;border-radius:5px;border:1px solid var(-
       <div class="escape-stage" id="ebStage3">
         <div class="escape-locked" id="ebLocked3">🔒 Résous d'abord l'étape 2 pour débloquer la serrure du coffre.</div>
         <div id="ebContent3" style="display:none;">
-          <p style="color:#1A2A3A;font-size:.84rem;text-align:center;margin-bottom:8px;">Le coffre s'ouvre avec un code à deux chiffres : le <strong>premier chiffre de λ<sub>max</sub> (en centaines de nm)</strong>, suivi de la <strong>valeur absolue de l'exposant de c</strong> (puissance de 10). Exemple : si λ<sub>max</sub> = 500 nm et c = 3×10⁻⁵ mol·L⁻¹, le code est « 55 ».</p>
+          <p style="color:#1A2A3A;font-size:.84rem;text-align:center;margin-bottom:8px;">Le coffre s'ouvre avec un code à deux chiffres : le <strong>premier chiffre de λ<sub>max</sub> (en centaines de nm)</strong>, suivi de la <strong>valeur absolue de l'exposant de c</strong> (puissance de 10). Exemple : si λ<sub>max</sub> = 400 nm et c = 3×10⁻³ mol·L⁻¹, le code est « 43 ».</p>
           <div class="escape-guess">
             <label style="color:#1A2A3A;font-weight:700;font-size:.84rem;">Code :</label>
             <input type="text" id="ebCodeInput" maxlength="2" style="width:70px;padding:8px 10px;border-radius:7px;border:none;font-family:'DM Mono',monospace;text-align:center;font-size:1.1rem;">
@@ -1110,7 +1116,9 @@ function frNum(x, decimals){
   return x.toFixed(decimals).replace('.', ',');
 }
 function frExp(x, decimals){
-  return x.toExponential(decimals).replace('.', ',').replace('e-', '×10⁻').replace('e+', '×10').replace('e', '×10');
+  var t = x.toExponential(decimals).split('e');
+  var ex = t[1].replace('+','').split('').map(function(c){ return c==='-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+c); }).join('');
+  return t[0].replace('.', ',') + '×10' + ex;
 }
 
 /* ═══ Onglets principaux ═══ */
@@ -1169,7 +1177,7 @@ function molPacketSVG(fill, idx, label){
     + '<clipPath id="molClip'+idx+'"><path d="M6,16 Q6,6 21,6 Q36,6 36,16 L38,46 Q38,50 34,50 L8,50 Q4,50 4,46 Z"/></clipPath>'
     + '<rect x="2" y="'+(50-fillH)+'" width="38" height="'+fillH+'" fill="var(--bleu)" fill-opacity="0.5" clip-path="url(#molClip'+idx+')"/>'
     + '<path d="M6,16 Q6,6 21,6 Q36,6 36,16 L38,46 Q38,50 34,50 L8,50 Q4,50 4,46 Z" fill="none" stroke="var(--bleu)" stroke-width="2"/>'
-    + '<text x="21" y="32" text-anchor="middle" font-size="8" font-family="DM Mono, monospace" fill="var(--bleu)" font-weight="700">N꜀</text>'
+    + '<text x="21" y="32" text-anchor="middle" font-size="8" font-family="DM Mono, monospace" fill="var(--bleu)" font-weight="700">N<tspan baseline-shift="sub" font-size="6">A</tspan></text>'
     + '</svg>'
     + '<div style="font-size:.68rem;color:var(--texte-leger);margin-top:2px;">' + label + '</div>'
     + '</div>';
@@ -1411,10 +1419,10 @@ var APP_DATA = [
 ];
 function renderFieldWithFormula(f){
   var opts = f.formula.options.map(function(opt,i){
-    return '<label><input type="radio" name="'+f.id+'-formula" value="'+i+'"> '+opt+'</label>';
+    return '<label><input type="radio" name="'+f.id+'-formula" value="'+i+'"> <span>'+opt+'</span></label>';
   }).join('');
   return '<div class="exo-formula-choice"><em>Quelle relation utiliser ?</em>'+opts+'</div>'
-    + '<div class="exo-field">'+f.label+' <input type="number" step="0.001" id="'+f.id+'" placeholder="?"> '+f.unit+'</div>';
+    + '<div class="exo-field"><span>'+f.label+'</span> <input type="number" step="0.001" id="'+f.id+'" placeholder="?"> '+f.unit+'</div>';
 }
 function fieldsCorrectionHtml(fields){
   return fields.map(function(f){ return '<strong>'+f.label.replace(' =','')+'</strong> → '+f.formula.options[f.formula.correctIndex]; }).join('<br>');
@@ -1712,11 +1720,11 @@ renderQCM('qcmDIL', QCM_DIL);
 renderQCM('qcmQM', QCM_QM);
 
 /* ═══ Exercices gradués — Facile / Intermédiaire / Difficile ═══ */
-var GQM_OPTS = ['n = m/M','n = V/V\u2098','n = C\u00d7V','n = N/N_A'];
-var GDIL_OPTS = ['C\u2098\u00e8\u1d63\u2091\u00d7V\u2098\u00e8\u1d63\u2091 = C\u1da0\u1d62\u02e1\u02e1\u1d49\u00d7V\u1da0\u1d62\u02e1\u02e1\u1d49','F = V\u1da0\u1d62\u02e1\u02e1\u1d49/V\u2098\u00e8\u1d63\u2091','n = C\u00d7V'];
+var GQM_OPTS = ['n = m/M','n = V/V<sub>m</sub>','n = C\u00d7V','n = N/N<sub>A</sub>'];
+var GDIL_OPTS = ['C<sub>mère</sub>\u00d7V<sub>mère</sub> = C<sub>fille</sub>\u00d7V<sub>fille</sub>','F = V<sub>fille</sub>/V<sub>mère</sub>','n = C\u00d7V'];
 var GBL_OPTS = ['c = A/(\u03b5\u00b7\u2113)','A = \u03b5\u00b7\u2113\u00b7c','c = \u03b5\u00b7\u2113/A'];
-var GMIX_OPTS = ['n_totale = n\u2081 + n\u2082','n_totale = n\u2081 \u00d7 n\u2082','n_totale = (n\u2081+n\u2082)/2'];
-var GCM_OPTS = ['C = C\u2098/M','C = C\u2098\u00d7M','C = M/C\u2098'];
+var GMIX_OPTS = ['n<sub>totale</sub> = n\u2081 + n\u2082','n<sub>totale</sub> = n\u2081 \u00d7 n\u2082','n<sub>totale</sub> = (n\u2081+n\u2082)/2'];
+var GCM_OPTS = ['C = C<sub>m</sub>/M','C = C<sub>m</sub>\u00d7M','C = M/C<sub>m</sub>'];
 
 var EXO_GRADED = [
   /* ---- FACILE ---- */
@@ -1725,9 +1733,9 @@ var EXO_GRADED = [
     fields:[{id:'gf1n', label:'n(NaOH) =', unit:'mol', ans:0.10, tol:0.01, formula:{options:GQM_OPTS, correctIndex:0}}],
     expl:'n = m/M = 4,0/40 = 0,10 mol.' },
   { id:'gf2', box:'exoFacileBox', diff:'d1', title:'Exercice 2 — Dioxygène gazeux',
-    statement:'Quel volume de dioxygène O\u2082(g) faut-il prélever, à 20 °C sous pression atmosphérique (V\u2098 = 24 L\u00b7mol\u207b\u00b9), pour obtenir n = 0,50 mol ?',
+    statement:'Quel volume de dioxygène O\u2082(g) faut-il prélever, à 20 °C sous pression atmosphérique (V<sub>m</sub> = 24 L\u00b7mol\u207b\u00b9), pour obtenir n = 0,50 mol ?',
     fields:[{id:'gf2V', label:'V(O\u2082) =', unit:'L', ans:12.0, tol:0.3, formula:{options:GQM_OPTS, correctIndex:1}}],
-    expl:'V = n \u00d7 V\u2098 = 0,50 \u00d7 24 = 12 L.' },
+    expl:'V = n \u00d7 V<sub>m</sub> = 0,50 \u00d7 24 = 12 L.' },
   { id:'gf3', box:'exoFacileBox', diff:'d1', title:'Exercice 3 — Solution de chlorure de sodium',
     statement:'Une solution de chlorure de sodium a une concentration C = 0,50 mol\u00b7L\u207b\u00b9. Quelle quantité de matière est contenue dans un volume V = 200 mL de cette solution ?',
     fields:[{id:'gf3n', label:'n(NaCl) =', unit:'mol', ans:0.10, tol:0.01, formula:{options:GQM_OPTS, correctIndex:2}}],
@@ -1737,9 +1745,9 @@ var EXO_GRADED = [
     fields:[{id:'gf4M', label:'M(CO\u2082) =', unit:'g\u00b7mol\u207b\u00b9', ans:44, tol:0.5}],
     expl:'M(CO\u2082) = M(C) + 2\u00d7M(O) = 12 + 2\u00d716 = 44 g\u00b7mol\u207b\u00b9.' },
   { id:'gf5', box:'exoFacileBox', diff:'d1', title:'Exercice 5 — Facteur de dilution',
-    statement:'On prélève V\u2098\u00e8\u1d63\u2091 = 10 mL d\'une solution mère pour préparer, par dilution, V\u1da0\u1d62\u02e1\u02e1\u1d49 = 200 mL de solution fille. Calculer le facteur de dilution F.',
+    statement:'On prélève V<sub>mère</sub> = 10 mL d\'une solution mère pour préparer, par dilution, V<sub>fille</sub> = 200 mL de solution fille. Calculer le facteur de dilution F.',
     fields:[{id:'gf5F', label:'F =', unit:'', ans:20, tol:0.5, formula:{options:GDIL_OPTS, correctIndex:1}}],
-    expl:'F = V\u1da0\u1d62\u02e1\u02e1\u1d49/V\u2098\u00e8\u1d63\u2091 = 200/10 = 20.' },
+    expl:'F = V<sub>fille</sub>/V<sub>mère</sub> = 200/10 = 20.' },
 
   /* ---- INTERMEDIAIRE ---- */
   { id:'gi1', box:'exoInterBox', diff:'d2', title:'Exercice 1 — Dissolution d\'hydrogénocarbonate de sodium',
@@ -1750,35 +1758,35 @@ var EXO_GRADED = [
     ],
     expl:'n = m/M = 3,00/84 \u2248 0,0357 mol ; C = n/V = 0,0357/0,500 \u2248 0,0714 mol\u00b7L\u207b\u00b9.' },
   { id:'gi2', box:'exoInterBox', diff:'d2', title:'Exercice 2 — Retrouver la concentration mère',
-    statement:'On prélève V\u2098\u00e8\u1d63\u2091 = 25 mL d\'une solution mère de concentration C\u2098\u00e8\u1d63\u2091 inconnue, que l\'on dilue dans une fiole de V\u1da0\u1d62\u02e1\u02e1\u1d49 = 500 mL. On mesure alors C\u1da0\u1d62\u02e1\u02e1\u1d49 = 0,015 mol\u00b7L\u207b\u00b9. En déduire C\u2098\u00e8\u1d63\u2091.',
-    fields:[{id:'gi2C', label:'C\u2098\u00e8\u1d63\u2091 =', unit:'mol\u00b7L\u207b\u00b9', ans:0.30, tol:0.01, formula:{options:GDIL_OPTS, correctIndex:0}}],
-    expl:'C\u2098\u00e8\u1d63\u2091\u00d7V\u2098\u00e8\u1d63\u2091 = C\u1da0\u1d62\u02e1\u02e1\u1d49\u00d7V\u1da0\u1d62\u02e1\u02e1\u1d49 \u21d2 C\u2098\u00e8\u1d63\u2091 = 0,015\u00d7500/25 = 0,30 mol\u00b7L\u207b\u00b9.' },
+    statement:'On prélève V<sub>mère</sub> = 25 mL d\'une solution mère de concentration C<sub>mère</sub> inconnue, que l\'on dilue dans une fiole de V<sub>fille</sub> = 500 mL. On mesure alors C<sub>fille</sub> = 0,015 mol\u00b7L\u207b\u00b9. En déduire C<sub>mère</sub>.',
+    fields:[{id:'gi2C', label:'C<sub>mère</sub> =', unit:'mol\u00b7L\u207b\u00b9', ans:0.30, tol:0.01, formula:{options:GDIL_OPTS, correctIndex:0}}],
+    expl:'C<sub>mère</sub>\u00d7V<sub>mère</sub> = C<sub>fille</sub>\u00d7V<sub>fille</sub> \u21d2 C<sub>mère</sub> = 0,015\u00d7500/25 = 0,30 mol\u00b7L\u207b\u00b9.' },
   { id:'gi3', box:'exoInterBox', diff:'d2', title:'Exercice 3 — Mélange gazeux',
     statement:'Un mélange gazeux contient 0,20 mol de diazote N\u2082 et une masse m = 8,0 g de dioxygène O\u2082 (M = 32 g\u00b7mol\u207b\u00b9). Calculer la quantité de matière totale du mélange.',
-    fields:[{id:'gi3n', label:'n_totale =', unit:'mol', ans:0.45, tol:0.01, formula:{options:GMIX_OPTS, correctIndex:0}}],
-    expl:'n(O\u2082) = m/M = 8,0/32 = 0,25 mol ; n_totale = n(N\u2082) + n(O\u2082) = 0,20 + 0,25 = 0,45 mol.' },
+    fields:[{id:'gi3n', label:'n<sub>totale</sub> =', unit:'mol', ans:0.45, tol:0.01, formula:{options:GMIX_OPTS, correctIndex:0}}],
+    expl:'n(O\u2082) = m/M = 8,0/32 = 0,25 mol ; n<sub>totale</sub> = n(N\u2082) + n(O\u2082) = 0,20 + 0,25 = 0,45 mol.' },
   { id:'gi4', box:'exoInterBox', diff:'d2', title:'Exercice 4 — Concentration par spectrophotométrie',
-    statement:'Une solution colorée présente une absorbance A = 0,72 à \u03bb_max, mesurée dans une cuve de largeur \u2113 = 1,0 cm. Le coefficient d\'extinction molaire de l\'espèce vaut \u03b5 = 1,8\u00d710\u00b3 L\u00b7mol\u207b\u00b9\u00b7cm\u207b\u00b9. Calculer sa concentration molaire c.',
+    statement:'Une solution colorée présente une absorbance A = 0,72 à λ<sub>max</sub>, mesurée dans une cuve de largeur \u2113 = 1,0 cm. Le coefficient d\'extinction molaire de l\'espèce vaut \u03b5 = 1,8\u00d710\u00b3 L\u00b7mol\u207b\u00b9\u00b7cm\u207b\u00b9. Calculer sa concentration molaire c.',
     fields:[{id:'gi4c', label:'c =', unit:'mol\u00b7L\u207b\u00b9', ans:0.0004, tol:0.00002, formula:{options:GBL_OPTS, correctIndex:0}}],
     expl:'c = A/(\u03b5\u00b7\u2113) = 0,72/(1800\u00d71) = 4,0\u00d710\u207b\u2074 mol\u00b7L\u207b\u00b9.' },
   { id:'gi5', box:'exoInterBox', diff:'d2', title:'Exercice 5 — Même quantité de matière, deux états physiques',
-    statement:'On dispose de n = 0,30 mol de dioxygène gazeux (20 °C, pression atmosphérique, V\u2098 = 24 L\u00b7mol\u207b\u00b9) et de la même quantité de matière de fer solide (M(Fe) = 56 g\u00b7mol\u207b\u00b9). Calculer le volume occupé par le gaz, puis la masse de fer correspondante.',
+    statement:'On dispose de n = 0,30 mol de dioxygène gazeux (20 °C, pression atmosphérique, V<sub>m</sub> = 24 L\u00b7mol\u207b\u00b9) et de la même quantité de matière de fer solide (M(Fe) = 56 g\u00b7mol\u207b\u00b9). Calculer le volume occupé par le gaz, puis la masse de fer correspondante.',
     fields:[
       {id:'gi5V', label:'V(O\u2082) =', unit:'L', ans:7.2, tol:0.2, formula:{options:GQM_OPTS, correctIndex:1}},
       {id:'gi5m', label:'m(Fe) =', unit:'g', ans:16.8, tol:0.5}
     ],
-    expl:'V = n\u00d7V\u2098 = 0,30\u00d724 = 7,2 L ; m = n\u00d7M = 0,30\u00d756 = 16,8 g. La quantité de matière est la même, seule la grandeur mesurée change avec l\'état physique.' },
+    expl:'V = n\u00d7V<sub>m</sub> = 0,30\u00d724 = 7,2 L ; m = n\u00d7M = 0,30\u00d756 = 16,8 g. La quantité de matière est la même, seule la grandeur mesurée change avec l\'état physique.' },
 
   /* ---- DIFFICILE ---- */
   { id:'gd1', box:'exoDiffBox', diff:'d3', title:'Exercice 1 — Protocole complet : pesée, dilution, spectrophotométrie',
-    statement:'On pèse m = 2,45 g de sulfate de cuivre pentahydraté CuSO\u2084\u00b75H\u2082O (M = 250 g\u00b7mol\u207b\u00b9), dissous intégralement puis complété à V\u2080 = 100 mL (solution mère S\u2080). On prélève V\u2098\u00e8\u1d63\u2091 = 10,0 mL de S\u2080, dilués dans une fiole de V\u1da0\u1d62\u02e1\u02e1\u1d49 = 100 mL (solution S\u2081). Calculer successivement : la quantité de matière pesée, la concentration C\u2080 de S\u2080, le facteur de dilution F, puis la concentration C\u2081 de S\u2081.',
+    statement:'On pèse m = 2,45 g de sulfate de cuivre pentahydraté CuSO\u2084\u00b75H\u2082O (M = 250 g\u00b7mol\u207b\u00b9), dissous intégralement puis complété à V\u2080 = 100 mL (solution mère S\u2080). On prélève V<sub>mère</sub> = 10,0 mL de S\u2080, dilués dans une fiole de V<sub>fille</sub> = 100 mL (solution S\u2081). Calculer successivement : la quantité de matière pesée, la concentration C\u2080 de S\u2080, le facteur de dilution F, puis la concentration C\u2081 de S\u2081.',
     fields:[
       {id:'gd1n', label:'n(CuSO\u2084\u00b75H\u2082O) =', unit:'mol', ans:0.0098, tol:0.0003, formula:{options:GQM_OPTS, correctIndex:0}},
       {id:'gd1C0', label:'C\u2080 =', unit:'mol\u00b7L\u207b\u00b9', ans:0.098, tol:0.003},
       {id:'gd1F', label:'F =', unit:'', ans:10, tol:0.5},
       {id:'gd1C1', label:'C\u2081 =', unit:'mol\u00b7L\u207b\u00b9', ans:0.0098, tol:0.0003}
     ],
-    expl:'n = m/M = 2,45/250 = 0,0098 mol ; C\u2080 = n/V\u2080 = 0,0098/0,100 = 0,098 mol\u00b7L\u207b\u00b9 ; F = V\u1da0\u1d62\u02e1\u02e1\u1d49/V\u2098\u00e8\u1d63\u2091 = 100/10 = 10 ; C\u2081 = C\u2080/F = 0,098/10 = 0,0098 mol\u00b7L\u207b\u00b9. Avec \u03b5 = 50 L\u00b7mol\u207b\u00b9\u00b7cm\u207b\u00b9 et \u2113 = 1,0 cm, on prédirait A = \u03b5\u00b7\u2113\u00b7C\u2081 = 50\u00d70,0098 = 0,49, cohérent avec une mesure expérimentale.' },
+    expl:'n = m/M = 2,45/250 = 0,0098 mol ; C\u2080 = n/V\u2080 = 0,0098/0,100 = 0,098 mol\u00b7L\u207b\u00b9 ; F = V<sub>fille</sub>/V<sub>mère</sub> = 100/10 = 10 ; C\u2081 = C\u2080/F = 0,098/10 = 0,0098 mol\u00b7L\u207b\u00b9. Avec ε ≈ 12 L·mol⁻¹·cm⁻¹ (vers 810 nm) et ℓ = 1,0 cm, on prévoit A = ε·ℓ·C₁ = 12×0,0098 ≈ 0,12.' },
   { id:'gd2', box:'exoDiffBox', diff:'d3', title:'Exercice 2 — Pourquoi diluer avant de mesurer l\'absorbance',
     statement:'La droite d\'étalonnage d\'une solution de permanganate de potassium vérifie A = k\u00d7C avec k = 2,4\u00d710\u00b3 L\u00b7mol\u207b\u00b9 (\u2113 = 1,0 cm). Une solution S, trop concentrée, sort du domaine de validité de la loi de Beer-Lambert. On dilue 10 fois S pour obtenir S\u2019, dont on mesure A\u2019 = 0,60. Déterminer la concentration de S\u2019, puis celle de la solution initiale S.',
     fields:[
@@ -1789,10 +1797,10 @@ var EXO_GRADED = [
   { id:'gd3', box:'exoDiffBox', diff:'d3', title:'Exercice 3 — Mélange de deux solutions de même soluté',
     statement:'On mélange, sans variation de volume, V\u2081 = 100 mL d\'une solution de chlorure de sodium à C\u2081 = 0,20 mol\u00b7L\u207b\u00b9 et V\u2082 = 150 mL d\'une solution de chlorure de sodium à C\u2082 = 0,50 mol\u00b7L\u207b\u00b9. Calculer la quantité de matière totale de NaCl, puis la concentration de la solution obtenue (volume total V = V\u2081+V\u2082 = 250 mL).',
     fields:[
-      {id:'gd3n', label:'n_totale =', unit:'mol', ans:0.095, tol:0.002, formula:{options:GMIX_OPTS, correctIndex:0}},
+      {id:'gd3n', label:'n<sub>totale</sub> =', unit:'mol', ans:0.095, tol:0.002, formula:{options:GMIX_OPTS, correctIndex:0}},
       {id:'gd3C', label:'C =', unit:'mol\u00b7L\u207b\u00b9', ans:0.38, tol:0.01}
     ],
-    expl:'n\u2081 = C\u2081\u00d7V\u2081 = 0,20\u00d70,100 = 0,020 mol ; n\u2082 = C\u2082\u00d7V\u2082 = 0,50\u00d70,150 = 0,075 mol ; n_totale = 0,020+0,075 = 0,095 mol ; C = n_totale/V = 0,095/0,250 = 0,38 mol\u00b7L\u207b\u00b9.' },
+    expl:'n\u2081 = C\u2081\u00d7V\u2081 = 0,20\u00d70,100 = 0,020 mol ; n\u2082 = C\u2082\u00d7V\u2082 = 0,50\u00d70,150 = 0,075 mol ; n<sub>totale</sub> = 0,020+0,075 = 0,095 mol ; C = n<sub>totale</sub>/V = 0,095/0,250 = 0,38 mol\u00b7L\u207b\u00b9.' },
   { id:'gd4', box:'exoDiffBox', diff:'d4', title:'Exercice 4 — Retrouver une masse molaire inconnue',
     statement:'Une masse m = 1,20 g d\'un solide ionique X, de masse molaire M inconnue, est intégralement dissoute dans de l\'eau puis complétée à V = 250 mL. Une mesure indépendante donne la concentration molaire de X dans cette solution : C = 4,80\u00d710\u207b\u00b2 mol\u00b7L\u207b\u00b9. Déterminer la masse molaire M de X.',
     fields:[
@@ -1801,23 +1809,23 @@ var EXO_GRADED = [
     ],
     expl:'n = C\u00d7V = 4,80\u00d710\u207b\u00b2\u00d70,250 = 0,0120 mol ; M = m/n = 1,20/0,0120 = 100 g\u00b7mol\u207b\u00b9.' },
   { id:'gd5', box:'exoDiffBox', diff:'d4', title:'Exercice 5 — Concentration en masse et dilution combinées',
-    statement:'Un flacon de solution commerciale d\'ammoniac indique une concentration en masse C\u2098 = 68 g\u00b7L\u207b\u00b9 (M(NH\u2083) = 17 g\u00b7mol\u207b\u00b9). Calculer la concentration molaire C de cette solution, puis le volume V\u2098\u00e8\u1d63\u2091 à prélever pour préparer, par dilution, V\u1da0\u1d62\u02e1\u02e1\u1d49 = 500 mL d\'une solution fille à C\u1da0\u1d62\u02e1\u02e1\u1d49 = 0,10 mol\u00b7L\u207b\u00b9.',
+    statement:'Un flacon de solution commerciale d\'ammoniac indique une concentration en masse C<sub>m</sub> = 68 g\u00b7L\u207b\u00b9 (M(NH\u2083) = 17 g\u00b7mol\u207b\u00b9). Calculer la concentration molaire C de cette solution, puis le volume V<sub>mère</sub> à prélever pour préparer, par dilution, V<sub>fille</sub> = 500 mL d\'une solution fille à C<sub>fille</sub> = 0,10 mol\u00b7L\u207b\u00b9.',
     fields:[
       {id:'gd5C', label:'C =', unit:'mol\u00b7L\u207b\u00b9', ans:4.0, tol:0.1, formula:{options:GCM_OPTS, correctIndex:0}},
-      {id:'gd5V', label:'V\u2098\u00e8\u1d63\u2091 =', unit:'mL', ans:12.5, tol:0.5}
+      {id:'gd5V', label:'V<sub>mère</sub> =', unit:'mL', ans:12.5, tol:0.5}
     ],
-    expl:'C = C\u2098/M = 68/17 = 4,0 mol\u00b7L\u207b\u00b9. Puis C\u2098\u00e8\u1d63\u2091\u00d7V\u2098\u00e8\u1d63\u2091 = C\u1da0\u1d62\u02e1\u02e1\u1d49\u00d7V\u1da0\u1d62\u02e1\u02e1\u1d49 \u21d2 V\u2098\u00e8\u1d63\u2091 = 0,10\u00d7500/4,0 = 12,5 mL.' }
+    expl:'C = C<sub>m</sub>/M = 68/17 = 4,0 mol\u00b7L\u207b\u00b9. Puis C<sub>mère</sub>\u00d7V<sub>mère</sub> = C<sub>fille</sub>\u00d7V<sub>fille</sub> \u21d2 V<sub>mère</sub> = 0,10\u00d7500/4,0 = 12,5 mL.' }
 ];
 
 function gRenderField(f){
   var html = '';
   if(f.formula){
     var opts = f.formula.options.map(function(opt,i){
-      return '<label><input type="radio" name="'+f.id+'-formula" value="'+i+'"> '+opt+'</label>';
+      return '<label><input type="radio" name="'+f.id+'-formula" value="'+i+'"> <span>'+opt+'</span></label>';
     }).join('');
     html += '<div class="exo-formula-choice"><em>Quelle relation utiliser ?</em>'+opts+'</div>';
   }
-  html += '<div class="exo-field">'+f.label+' <input type="number" step="0.0001" id="'+f.id+'" placeholder="?"> '+f.unit+'</div>';
+  html += '<div class="exo-field"><span>'+f.label+'</span> <input type="number" step="0.0001" id="'+f.id+'" placeholder="?"> '+f.unit+'</div>';
   return html;
 }
 function gFieldsCorrectionHtml(fields){
